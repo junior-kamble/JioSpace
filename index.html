@@ -453,6 +453,9 @@
                 <span class="disclaimer-tag">🔒 Royal Identification</span>
                 <span class="insta-tag">Jio Space ✨</span>
             </div>
+            <div style="text-align: right; margin-top: 6px; font-size: 11px; color: #9ca3af;">
+                🕒 Last visited: <span id="gateLastVisited" style="color: #f9a8d4;">First visit</span>
+            </div>
 
             <p class="gate-prompt">Princess of <span class="gate-blank"></span></p>
             <input type="text" id="gateInput" placeholder="Fill in the blank..." autocomplete="off" onkeydown="if(event.key==='Enter') verifyEntry()">
@@ -710,6 +713,11 @@
                 displayEl.textContent = nowStr;
             }
 
+            const gateDisplayEl = document.getElementById('gateLastVisited');
+            if (gateDisplayEl) {
+                gateDisplayEl.textContent = nowStr;
+            }
+
             if (persistToStorage) {
                 try {
                     localStorage.setItem(LAST_VISIT_STORAGE_KEY, nowStr);
@@ -720,7 +728,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // Show saved previous visit if present, otherwise current session timestamp
+            // Show saved previous visit if present, otherwise current session timestamp / First visit
             let savedVisit = null;
             try {
                 savedVisit = localStorage.getItem(LAST_VISIT_STORAGE_KEY);
@@ -732,6 +740,12 @@
             if (displayEl) {
                 displayEl.textContent = savedVisit || new Date().toLocaleString();
             }
+
+            const gateDisplayEl = document.getElementById('gateLastVisited');
+            if (gateDisplayEl) {
+                gateDisplayEl.textContent = savedVisit || 'First visit';
+            }
+
             sessionState.lastVisitedTime = new Date().toLocaleString();
 
             // Check Christmas Unlock Date (Dec 19)
