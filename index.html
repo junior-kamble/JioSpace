@@ -7,6 +7,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* Beautified Glassmorphism & Glow */
+        .card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(244, 114, 182, 0.22);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55), 0 0 25px rgba(244, 114, 182, 0.08);
+        }
+
+        /* Entry Gate Styling */
+        .gate-prompt {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin: 14px 0 18px;
+            letter-spacing: 0.4px;
+        }
+
+        .gate-blank {
+            display: inline-block;
+            border-bottom: 2px dashed #f472b6;
+            color: #f472b6;
+            padding: 0 8px;
+        }
+
         /* Tab Switcher Styling */
         .tab-bar {
             display: flex;
@@ -32,11 +56,20 @@
             transition: all 0.3s ease;
         }
 
+        .tab-btn.faded-tab {
+            opacity: 0.55;
+        }
+
+        .tab-btn.faded-tab:hover,
+        .tab-btn.faded-tab.active-tab {
+            opacity: 1;
+        }
+
         .tab-btn.active-tab {
-            background: linear-gradient(135deg, rgba(244, 114, 182, 0.25), rgba(251, 113, 133, 0.15));
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.28), rgba(251, 113, 133, 0.16));
             color: #fff;
-            border: 1px solid rgba(244, 114, 182, 0.4);
-            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.15);
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.18);
         }
 
         .tab-content {
@@ -93,26 +126,39 @@
             border: 1px solid rgba(74, 222, 128, 0.3);
         }
 
-        /* Video Grid */
-        .video-list {
-            display: flex;
-            flex-direction: column;
+        /* 2x2 Side-by-Side Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 14px;
             margin-top: 16px;
         }
 
+        @media (max-width: 520px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .video-item {
-            background: rgba(0, 0, 0, 0.35);
+            background: rgba(0, 0, 0, 0.38);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
             padding: 10px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-2px);
+            border-color: rgba(244, 114, 182, 0.35);
         }
 
         .video-label {
-            font-size: 13px;
-            color: #ddd;
+            font-size: 12.5px;
+            color: #f3e8ff;
             margin-bottom: 8px;
             font-weight: 500;
+            line-height: 1.4;
         }
 
         .video-item video {
@@ -120,9 +166,11 @@
             border-radius: 8px;
             display: block;
             background: #000;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
         }
 
-        /* History Item Styling */
+        /* Old Memories Item Styling */
         .date-btn.history-item {
             border-color: rgba(255, 255, 255, 0.12);
             transition: 0.3s ease;
@@ -137,27 +185,41 @@
 <body class="theme-day1">
     <div class="container">
         <h1 class="main-title">A Little Something For Youuuuu🌼</h1>
-        
-        <div class="card active">
+
+        <!-- ENTRY LOGIN GATE -->
+        <div id="login-gate" class="card active">
+            <div class="top-meta-row">
+                <span class="disclaimer-tag">🔒 Royal Identification</span>
+                <span class="insta-tag">Jio Space ✨</span>
+            </div>
+
+            <p class="gate-prompt">Princess of <span class="gate-blank">_______</span></p>
+            <input type="text" id="gateInput" placeholder="Fill in the blank..." autocomplete="off" onkeydown="if(event.key==='Enter') verifyEntry()">
+            <p id="gateError" class="error hidden">Access denied! Only the real Princess knows this... 😉</p>
+            <button onclick="verifyEntry()">Enter Space ✨</button>
+        </div>
+
+        <!-- MAIN HUB (HIDDEN UNTIL VERIFIED) -->
+        <div id="main-hub" class="card hidden">
             <!-- Tab Navigation -->
             <div class="tab-bar">
                 <button class="tab-btn active-tab" onclick="switchTab('new', this)">✨ What's New</button>
-                <button class="tab-btn" onclick="switchTab('history', this)">📜 History (5 Days)</button>
+                <button class="tab-btn faded-tab" onclick="switchTab('history', this)">🕰️ Old Memories</button>
             </div>
 
             <!-- TAB 1: WHAT'S NEW -->
             <div id="tab-new" class="tab-content active-content">
                 
-                <!-- SECTION 1: VACATION (3 VIDEOS) -->
+                <!-- SECTION 1: VACATION (4 VIDEOS) -->
                 <div class="section-card">
-                    <div class="section-header" onclick="toggleSection('vacation-body')">
+                    <div class="section-header" onclick="toggleSection('vacation-body', 'grid')">
                         <h3 class="section-title">✈️ Vacation</h3>
-                        <span class="section-badge">3 Videos 🎬</span>
+                        <span class="section-badge">4 Videos 🎬</span>
                     </div>
                     
-                    <div id="vacation-body" class="video-list">
+                    <div id="vacation-body" class="video-grid">
                         <div class="video-item">
-                            <p class="video-label">1. Moment One ✨</p>
+                            <p class="video-label">1. Jio's Takeoff Prep & Immigration 🧳</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation1.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -165,7 +227,7 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">2. Moment Two 🌊</p>
+                            <p class="video-label">2. Up in the Clouds 🛫</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation2.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -173,16 +235,17 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">3. Moment Three 🤍</p>
+                            <p class="video-label">3. Watching From the Terminal 👀</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation3.mp4" type="video/mp4">
                                 Your browser does not support video playback.
                             </video>
                         </div>
-                                                <div class="video-item">
-                            <p class="video-label">4. Moment Four 🎄</p>
+
+                        <div class="video-item">
+                            <p class="video-label">4. Already Missing You 🤍</p>
                             <video controls playsinline preload="metadata">
-                                <source src="videos/vacation3.mp4" type="video/mp4">
+                                <source src="videos/vacation4.mp4" type="video/mp4">
                                 Your browser does not support video playback.
                             </video>
                         </div>
@@ -191,7 +254,7 @@
 
                 <!-- SECTION 2: UPCOMING CHRISTMAS -->
                 <div class="section-card">
-                    <div class="section-header" onclick="toggleSection('christmas-body')">
+                    <div class="section-header" onclick="toggleSection('christmas-body', 'block')">
                         <h3 class="section-title">🎄 Upcoming Christmas</h3>
                         <span class="section-badge christmas">Coming Soon ❄️</span>
                     </div>
@@ -205,7 +268,7 @@
 
             </div>
 
-            <!-- TAB 2: 5-DAY ARCHIVE / HISTORY -->
+            <!-- TAB 2: OLD MEMORIES (5-DAY ARCHIVE) -->
             <div id="tab-history" class="tab-content">
                 <p class="question" style="margin-bottom: 18px; font-size: 14px; color: #ccc;">
                     All 5 chapters, unlocked anytime you want to revisit them:
@@ -242,6 +305,29 @@
     </div>
 
     <script>
+        function verifyEntry() {
+            const input = document.getElementById('gateInput');
+            const error = document.getElementById('gateError');
+            const val = input.value.trim().toLowerCase();
+
+            if (val === 'georgia') {
+                error.classList.add('hidden');
+                const gate = document.getElementById('login-gate');
+                const hub = document.getElementById('main-hub');
+
+                gate.classList.remove('active');
+                setTimeout(() => {
+                    gate.classList.add('hidden');
+                    hub.classList.remove('hidden');
+                    setTimeout(() => hub.classList.add('active'), 50);
+                }, 400);
+            } else {
+                input.classList.add('shake');
+                error.classList.remove('hidden');
+                setTimeout(() => input.classList.remove('shake'), 500);
+            }
+        }
+
         function switchTab(tabName, clickedBtn) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active-content'));
@@ -250,12 +336,9 @@
             document.getElementById('tab-' + tabName).classList.add('active-content');
         }
 
-        function toggleSection(bodyId) {
+        function toggleSection(bodyId, displayType) {
             const el = document.getElementById(bodyId);
-            el.style.display = (el.style.display === 'none') ? 'flex' : 'none';
-            if (bodyId === 'christmas-body' && el.style.display === 'flex') {
-                el.style.display = 'block';
-            }
+            el.style.display = (el.style.display === 'none') ? displayType : 'none';
         }
     </script>
 </body>
