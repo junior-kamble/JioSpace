@@ -5,463 +5,142 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A Little Something For Youuuuu🌼</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body { 
-            font-family: 'Poppins', sans-serif; 
-            color: #eaeaea; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh;
-            padding: 20px;
-            /* Full-Screen Cinematic Background Image Styling */
-            background: linear-gradient(rgba(3, 7, 18, 0.82), rgba(3, 7, 18, 0.88), rgba(3, 7, 18, 0.94)), 
-                        url('images/jioSpace.png') no-repeat center center fixed;
-            background-size: cover;
-            overflow-x: hidden;
-        }
-
-        .container { max-width: 950px; width: 100%; text-align: center; }
-
-        .main-title { font-size: 22px; margin-bottom: 25px; font-weight: 600; letter-spacing: 1px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); transition: opacity 0.4s ease; }
-
-        .hub-wrapper {
+        /* Tab Switcher Styling */
+        .tab-bar {
             display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            gap: 25px;
-            width: 100%;
+            gap: 10px;
+            margin-bottom: 22px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .hub-left-pane {
+        .tab-btn {
             flex: 1;
-            max-width: 420px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #9ca3af;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .hub-right-pane {
-            flex: 1;
-            max-width: 450px;
-            width: 100%;
+        .tab-btn.active-tab {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.25), rgba(251, 113, 133, 0.15));
+            color: #fff;
+            border: 1px solid rgba(244, 114, 182, 0.4);
+            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.15);
         }
 
-        .card { 
-            background: rgba(20, 20, 20, 0.75); 
-            backdrop-filter: blur(16px); 
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 30px 25px; 
-            border-radius: 16px; 
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8); 
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            opacity: 0;
+        .tab-content {
             display: none;
-            transform: translateY(20px);
+            animation: fadeIn 0.35s ease;
         }
 
-        .card.active { display: block; opacity: 1; transform: translateY(0); }
-        .hidden { display: none !important; }
-
-        /* Meme Card Styling */
-        .meme-card {
-            background: rgba(20, 20, 20, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 15px;
-            border-radius: 16px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .meme-image {
-            width: 100%;
-            height: auto;
-            max-height: 320px;
-            object-fit: contain;
-            border-radius: 12px;
+        .tab-content.active-content {
             display: block;
         }
 
-        /* Interactive Subscription Card */
-        .sub-card {
-            background: rgba(18, 12, 28, 0.85);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(244, 114, 182, 0.3);
-            padding: 18px;
-            border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-            text-align: center;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .sub-options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 12px;
-        }
-
-        .sub-option-btn {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #fff;
-            padding: 10px;
-            border-radius: 10px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .sub-option-btn:hover {
-            background: rgba(244, 114, 182, 0.2);
-            border-color: #f472b6;
-            transform: translateY(-2px);
-        }
-
-        /* Hub Date List Styling */
-        .date-list { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
-        .date-btn {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 15px 20px;
-            border-radius: 12px;
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
+        /* History Item Styling */
+        .date-btn.history-item {
+            border-color: rgba(255, 255, 255, 0.12);
             transition: 0.3s ease;
         }
-        .date-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-        }
-        .date-btn.locked {
-            opacity: 0.4;
-            cursor: not-allowed;
-            background: rgba(0, 0, 0, 0.2);
-        }
-        .date-name { font-size: 15px; }
-        .date-status { font-size: 13px; color: #aaa; }
-        .date-btn.faded {
-            opacity: 0.35;
-            filter: grayscale(40%);
-            transition: 0.3s ease;
-        }
-        .date-btn.faded:hover {
-            opacity: 0.7; 
-        }
-        .date-btn.active-day {
+        .date-btn.history-item:hover {
             border-color: rgba(244, 114, 182, 0.5);
-            box-shadow: 0 0 15px rgba(244, 114, 182, 0.2);
+            box-shadow: 0 0 15px rgba(244, 114, 182, 0.15);
+            transform: translateY(-2px);
         }
 
-        input { width: 100%; padding: 12px; margin: 8px 0 15px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.5); color: #fff; font-size: 15px; text-align: center; outline: none; transition: 0.3s; }
-        input::placeholder { color: rgba(255,255,255,0.3); }
-        input:focus { border-color: #fff; background: rgba(20, 20, 20, 0.8); box-shadow: 0 0 15px rgba(255,255,255,0.1); }
-
-        button { background: linear-gradient(45deg, #222, #444); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 15px; font-weight: 600; width: 100%; transition: 0.3s; letter-spacing: 1px; }
-        button:hover { background: linear-gradient(45deg, #333, #555); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,255,255,0.15); }
-
-        .alt-button { background: linear-gradient(45deg, #111, #222); color: #888; border-color: rgba(255,255,255,0.1); }
-
-        .error { color: #ff4b4b; font-size: 13px; margin-top: -8px; margin-bottom: 12px; }
-
-        /* Falling Animation Elements */
-        .falling-item {
-            position: fixed;
-            top: -50px;
-            font-size: 22px;
-            z-index: 999;
-            user-select: none;
-            pointer-events: none;
-            animation: fallDown linear infinite;
-        }
-
-        @keyframes fallDown {
-            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
-        }
-
-        @media (max-width: 768px) {
-            .hub-wrapper {
-                flex-direction: column;
-                gap: 20px;
-            }
-            .hub-left-pane, .hub-right-pane {
-                max-width: 450px;
-                width: 100%;
-            }
+        /* New Feature Teaser Box */
+        .new-feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(244, 114, 182, 0.35);
         }
     </style>
 </head>
-<body>
+<body class="theme-day1">
     <div class="container">
         <h1 class="main-title">A Little Something For Youuuuu🌼</h1>
         
-        <div class="hub-wrapper">
-            <!-- Left Pane: Meme + Interactive Subscription Renewal -->
-            <div class="hub-left-pane">
-                <div class="meme-card">
-                    <img src="images/ungrateful-potato.jpeg" alt="Subscription Expired" class="meme-image">
-                </div>
+        <div class="card active">
+            <!-- Tab Navigation -->
+            <div class="tab-bar">
+                <button class="tab-btn active-tab" onclick="switchTab('new', this)">✨ What's New</button>
+                <button class="tab-btn" onclick="switchTab('history', this)">📜 History (5 Days)</button>
+            </div>
 
-                <!-- Interactive Subscription Module -->
-                <div class="sub-card" id="subModule">
-                    <!-- Step 1: Initial Prompt -->
-                    <div id="subStep1">
-                        <p style="font-size: 13.5px; color: #f472b6; font-weight: 600; margin-bottom: 6px;">Want to restore your attention span?</p>
-                        <p style="font-size: 12.5px; color: #aaa; margin-bottom: 12px;">Renew your subscription & pick your treat! 🤍</p>
-                        <button onclick="showPhoneGate()" style="width: 100%; padding: 10px; font-size: 13.5px;">Renew Subscription 🤍</button>
-                    </div>
-
-                    <!-- Step 1.5: Phone Number Gatekeeper (Verify Last 2 Digits) -->
-                    <div id="subStepPhone" class="hidden">
-                        <p style="font-size: 13.5px; color: #fff; margin-bottom: 6px;">Royal Security Protocol 🛡️</p>
-                        <p style="font-size: 12px; color: #aaa; margin-bottom: 10px;">Enter the last 2 digits of your phone number to verify identity:</p>
-                        <input type="text" id="phoneCheckInput" placeholder="Type 2 digits..." autocomplete="off" maxlength="2" style="margin-bottom: 8px; padding: 10px; font-size: 13px; text-align: center;">
-                        <p id="phoneCheckError" class="error hidden" style="font-size: 12px; color: #ff4b4b; margin-bottom: 8px;">Not quite! Try again 😉</p>
-                        <button onclick="verifyPhoneCode()" style="width: 100%; padding: 10px; font-size: 13px;">Verify Identity 🔓</button>
-                    </div>
-
-                    <!-- Step 2: Pick Treatment Menu -->
-                    <div id="subStep2" class="hidden">
-                        <p style="font-size: 13.5px; color: #fff; margin-bottom: 10px;">Identity verified! Choose your reward, Princess:</p>
-                        <div class="sub-options-grid">
-                            <button class="sub-option-btn" onclick="selectTreat('Coffee ☕')">☕ Coffee</button>
-                            <button class="sub-option-btn" onclick="selectTreat('Flowers 🌸')">🌸 Flowers</button>
-                            <button class="sub-option-btn" onclick="selectTreat('Chocolate 🍫')">🍫 Chocolate</button>
-                            <button class="sub-option-btn" onclick="selectTreat('Dinner 🍽️')">🍽️ Dinner</button>
-                        </div>
-                    </div>
-
-                    <!-- Step 2.5: Flower Color Picker Menu (Only for Flowers) -->
-                    <div id="subStepFlowerColor" class="hidden">
-                        <p style="font-size: 13.5px; color: #fff; margin-bottom: 10px;">Which color scheme would you prefer? 🌸</p>
-                        <div class="sub-options-grid">
-                            <button class="sub-option-btn" onclick="selectFlowerColor('Red Roses ❤️')">❤️ Red</button>
-                            <button class="sub-option-btn" onclick="selectFlowerColor('Pink Tulips 🌸')">🌸 Pink</button>
-                        </div>
-                        <button onclick="backToTreats()" class="alt-button" style="width: 100%; margin-top: 10px; padding: 10px; font-size: 12.5px;">← Back</button>
-                    </div>
-
-                    <!-- Step 3: Location / Delivery Input Form -->
-                    <div id="subStep3" class="hidden">
-                        <p id="subPromptText" style="font-size: 13px; color: #fff; margin-bottom: 8px;"></p>
-                        <input type="text" id="deliveryInput" placeholder="Type location or details..." autocomplete="off" style="margin-bottom: 8px; padding: 10px; font-size: 13px;">
-                        <p id="deliveryNote" style="font-size: 11px; color: #f9d423; margin-bottom: 10px;" class="hidden">📦 Delivered within 24 hours!</p>
-                        <div style="display: flex; gap: 8px;">
-                            <button onclick="backToPreviousStep()" class="alt-button" style="flex: 1; padding: 10px; font-size: 12.5px;">← Back</button>
-                            <button onclick="submitSubscription()" style="flex: 2; padding: 10px; font-size: 13px;">Send Request 🚀</button>
-                        </div>
-                    </div>
-
-                    <!-- Step 4: Success Screen with Back to Options -->
-                    <div id="subStep4" class="hidden">
-                        <h3 class="success-title" style="font-size: 18px; margin-bottom: 6px; color: #fff;">Request Received! 🎉</h3>
-                        <p style="font-size: 12.5px; color: #ddd; line-height: 1.4; margin-bottom: 12px;">Your selection has been logged. Preparing your surprise right away! 🤍</p>
-                        <button onclick="resetSubMenu()" class="alt-button" style="width: 100%; padding: 10px; font-size: 13px;">← Choose Another Treat</button>
-                    </div>
+            <!-- TAB 1: NEW EXPERIENCE -->
+            <div id="tab-new" class="tab-content active-content">
+                <div class="new-feature-box">
+                    <div style="font-size: 36px; margin-bottom: 10px;">🎁</div>
+                    <h3 style="color: #fff; margin-bottom: 8px;">Something New, Your Highness</h3>
+                    <p style="color: #aaa; font-size: 14px; line-height: 1.6;">
+                        A brand-new chapter is being crafted right here. Stay tuned, Princess! 🤍✨
+                    </p>
                 </div>
             </div>
 
-            <!-- Right Pane: Chapter Selection Hub -->
-            <div class="hub-right-pane">
-                <div class="card active" style="margin: 0;">
-                    <p class="question" style="margin-bottom: 20px;">Choose your chapter:</p>
-                    
-                    <div class="date-list">
-                        <a href="day1/index.html" id="btn-day1" class="date-btn faded">
-                            <span class="date-name">Monday, Sept 14</span>
-                            <span class="date-status" id="stat-day1">Completed ✓</span>
-                        </a>
-                        <a href="day2/index.html" id="btn-day2" class="date-btn faded">
-                            <span class="date-name">Tuesday, Sept 15</span>
-                            <span class="date-status" id="stat-day2">Completed ✓</span>
-                        </a>
-                        <a href="day3/index.html" id="btn-day3" class="date-btn faded">
-                            <span class="date-name">Wednesday, Sept 16</span>
-                            <span class="date-status" id="stat-day3">Completed ✓</span>
-                        </a>
-                        <a href="day4/index.html" id="btn-day4" class="date-btn faded">
-                            <span class="date-name">Thursday, Sept 17</span>
-                            <span class="date-status" id="stat-day4">Completed ✓</span>
-                        </a>
-                        <a href="day5/index.html" id="btn-day5" class="date-btn faded">
-                            <span class="date-name">Friday, Sept 18</span>
-                            <span class="date-status" id="stat-day5">Completed ✓</span>
-                        </a>
-                    </div>
+            <!-- TAB 2: 5-DAY ARCHIVE / HISTORY -->
+            <div id="tab-history" class="tab-content">
+                <p class="question" style="margin-bottom: 18px; font-size: 14px; color: #ccc;">
+                    All 5 chapters, unlocked anytime you want to revisit them:
+                </p>
+                
+                <div class="date-list">
+                    <a href="day1/index.html" class="date-btn history-item">
+                        <span class="date-name">Monday, Sept 14</span>
+                        <span class="date-status" style="color: #f472b6;">Replay ↺</span>
+                    </a>
+
+                    <a href="day2/index.html" class="date-btn history-item">
+                        <span class="date-name">Tuesday, Sept 15</span>
+                        <span class="date-status" style="color: #f472b6;">Replay ↺</span>
+                    </a>
+
+                    <a href="day3/index.html" class="date-btn history-item">
+                        <span class="date-name">Wednesday, Sept 16</span>
+                        <span class="date-status" style="color: #f472b6;">Replay ↺</span>
+                    </a>
+
+                    <a href="day4/index.html" class="date-btn history-item">
+                        <span class="date-name">Thursday, Sept 17</span>
+                        <span class="date-status" style="color: #f472b6;">Replay ↺</span>
+                    </a>
+
+                    <a href="day5/index.html" class="date-btn history-item">
+                        <span class="date-name">Friday, Sept 18</span>
+                        <span class="date-status" style="color: #f472b6;">Replay ↺</span>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Hidden Web3Forms Form for Subscription Tracking -->
-    <form action="https://api.web3forms.com/submit" method="POST" id="subWebhookForm" class="hidden">
-        <input type="hidden" name="access_key" value="c894bad1-2469-43c6-a4a9-91121ee97de3">
-        <input type="hidden" name="subject" value="Subscription Renewal Selection - Jio Space">
-        <input type="hidden" name="message" id="subWebhookMessage" value="">
-    </form>
-
     <script>
-        let chosenTreat = "";
-        let chosenFlowerColor = "";
+        function switchTab(tabName, clickedBtn) {
+            // Remove active state from all buttons & contents
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active-content'));
 
-        function showPhoneGate() {
-            document.getElementById('subStep1').classList.add('hidden');
-            document.getElementById('subStepPhone').classList.remove('hidden');
-        }
-
-        function verifyPhoneCode() {
-            const inputVal = document.getElementById('phoneCheckInput').value.trim();
-            const err = document.getElementById('phoneCheckError');
-
-            if (inputVal === "22") {
-                err.classList.add('hidden');
-                document.getElementById('subStepPhone').classList.add('hidden');
-                document.getElementById('subStep2').classList.remove('hidden');
-            } else {
-                err.classList.remove('hidden');
-            }
-        }
-
-        function resetSubMenu() {
-            document.getElementById('phoneCheckInput').value = "";
-            document.getElementById('deliveryInput').value = "";
-            document.getElementById('subStepFlowerColor').classList.add('hidden');
-            document.getElementById('subStep3').classList.add('hidden');
-            document.getElementById('subStep4').classList.add('hidden');
-            document.getElementById('subStep1').classList.remove('hidden');
-        }
-
-        function backToTreats() {
-            document.getElementById('subStepFlowerColor').classList.add('hidden');
-            document.getElementById('subStep3').classList.add('hidden');
-            document.getElementById('subStep2').classList.remove('hidden');
-        }
-
-        function backToPreviousStep() {
-            document.getElementById('deliveryInput').value = "";
-            document.getElementById('subStep3').classList.add('hidden');
-            if (chosenTreat.includes('Flowers')) {
-                document.getElementById('subStepFlowerColor').classList.remove('hidden');
-            } else {
-                document.getElementById('subStep2').classList.remove('hidden');
-            }
-        }
-
-        function selectTreat(treatName) {
-            chosenTreat = treatName;
-            document.getElementById('subStep2').classList.add('hidden');
-
-            if (treatName.includes('Flowers')) {
-                document.getElementById('subStepFlowerColor').classList.remove('hidden');
-            } else {
-                document.getElementById('subStep3').classList.remove('hidden');
-                setupInputPrompt(treatName);
-            }
-        }
-
-        function selectFlowerColor(colorName) {
-            chosenFlowerColor = colorName;
-            document.getElementById('subStepFlowerColor').classList.add('hidden');
-            document.getElementById('subStep3').classList.remove('hidden');
-            setupInputPrompt(`Flowers (${colorName})`);
-        }
-
-        function setupInputPrompt(treatDisplay) {
-            const promptText = document.getElementById('subPromptText');
-            const deliveryNote = document.getElementById('deliveryNote');
-            const inputField = document.getElementById('deliveryInput');
-
-            if (treatDisplay.includes('Coffee') || treatDisplay.includes('Dinner')) {
-                promptText.innerText = `You picked ${treatDisplay}! Where should we meet or what's the spot? ☕`;
-                inputField.placeholder = "Enter café or restaurant name...";
-                deliveryNote.classList.add('hidden');
-            } else {
-                promptText.innerText = `You picked ${treatDisplay}! Drop your hotel or delivery address:`;
-                inputField.placeholder = "Enter hotel name & room/address...";
-                deliveryNote.classList.remove('hidden');
-            }
-        }
-
-        function submitSubscription() {
-            const details = document.getElementById('deliveryInput').value.trim();
-            if (!details) {
-                alert("Please enter a quick detail so we can arrange it!");
-                return;
-            }
-
-            let finalTreatString = chosenTreat;
-            if (chosenTreat.includes('Flowers') && chosenFlowerColor) {
-                finalTreatString = `Flowers (${chosenFlowerColor})`;
-            }
-
-            const summary = `Subscription Renewal Pick:\nTreat: ${finalTreatString}\nDetails/Location: ${details}`;
-            document.getElementById('subWebhookMessage').value = summary;
-            const form = document.getElementById('subWebhookForm');
-            fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(err => console.log(err));
-
-            document.getElementById('subStep3').classList.add('hidden');
-            document.getElementById('subStep4').classList.remove('hidden');
-
-            startFallingAnimation(chosenTreat);
-        }
-
-        function startFallingAnimation(treat) {
-            let symbols = ['🤍', '✨', '🌸', '💖'];
-            if (treat.includes('Coffee')) symbols = ['☕', '🤎', '✨', '🤍'];
-            else if (treat.includes('Flowers')) symbols = ['🌸', '🪷', '💐', '✨'];
-            else if (treat.includes('Chocolate')) symbols = ['🍫', '🤎', '✨', '🤍'];
-            else if (treat.includes('Dinner')) symbols = ['🍽️', '🍷', '✨', '🤍'];
-
-            setInterval(() => {
-                const el = document.createElement('div');
-                el.className = 'falling-item';
-                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
-                el.style.left = Math.random() * 100 + 'vw';
-                el.style.animationDuration = (Math.random() * 3 + 3) + 's';
-                el.style.fontSize = (Math.random() * 10 + 18) + 'px';
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 6000);
-            }, 300);
-        }
-
-        // Chapter completion state checks
-        const today = new Date();
-        const currentDay = today.getDate(); 
-        const currentMonth = today.getMonth() + 1;
-
-        if (currentMonth >= 9) {
-            if (currentDay > 14) markCompleted('day1');
-            if (currentDay > 15) markCompleted('day2');
-            if (currentDay > 16) markCompleted('day3');
-            if (currentDay > 17) markCompleted('day4');
-            if (currentDay > 18) markCompleted('day5');
-        }
-
-        function markCompleted(dayId) {
-            const btn = document.getElementById('btn-' + dayId);
-            const stat = document.getElementById('stat-' + dayId);
-            if (btn && stat) {
-                btn.classList.add('faded');
-                btn.classList.remove('active-day');
-                stat.innerText = 'Completed ✓';
-                stat.style.color = '#9ca3af';
-            }
+            // Activate selected tab
+            clickedBtn.classList.add('active-tab');
+            document.getElementById('tab-' + tabName).classList.add('active-content');
         }
     </script>
 </body>
