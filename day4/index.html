@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thursday - Jio Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Pink Flower Background with Deep Cinematic Vignette */
+        body.theme-day4 {
+            background: linear-gradient(rgba(3, 7, 18, 0.78), rgba(15, 5, 20, 0.88), rgba(3, 7, 18, 0.95)), 
+                        url('../images/pink-flowers-pink-tulips.webp') no-repeat center center fixed;
+            background-size: cover;
+            overflow-x: hidden;
+        }
+
+        /* Progress Bar Styling */
+        .progress-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            height: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 20%;
+            background: linear-gradient(90deg, #f472b6, #fb7185);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        /* Enhanced Glassmorphism Card Polish */
+        .card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(244, 114, 182, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Highlighted Travel Message Card */
+        .travel-highlight-card {
+            background: linear-gradient(135deg, rgba(244, 114, 182, 0.12), rgba(251, 113, 133, 0.18));
+            border: 1.5px solid rgba(244, 114, 182, 0.5);
+            box-shadow: 0 0 20px rgba(244, 114, 182, 0.2);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* Visible Input Placeholder Styling */
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            opacity: 1;
+        }
+        input::-webkit-input-placeholder { color: rgba(255, 255, 255, 0.4); }
+        input::-moz-placeholder { color: rgba(255, 255, 255, 0.4); }
+        input { color: #ffffff; }
+
+        /* Live Falling Flower Rain Animation */
+        .falling-flower {
+            position: fixed;
+            top: -50px;
+            font-size: 22px;
+            z-index: 999;
+            user-select: none;
+            pointer-events: none;
+            animation: fallDown linear infinite;
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0.2; }
+        }
+    </style>
+</head>
+<body class="theme-day4">
+    <div class="container">
+        <button onclick="globalBack()" class="back-btn" style="float: none; display: inline-block; margin-bottom: 15px;">← Back to Hub</button>
+        
+        <h1 id="mainTitle" class="main-title">Thursday, Sept 17 🌸</h1>
+        
+        <!-- Interactive Progress Bar -->
+        <div class="progress-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <!-- Time-Lock Gatekeeper Card -->
+        <div id="day4-timelock" class="card">
+            <div class="top-meta-row">
+                <span class="disclaimer-tag">⚠️ Time Locked</span>
+                <span class="insta-tag">Patience, Your Highness ⏳</span>
+            </div>
+            <div class="envelope-box" style="cursor: default;">
+                <div class="envelope-icon">🔒</div>
+                <p class="envelope-text">This chapter unlocks on Thursday at 10:00 AM.<br><br><strong>Come back then</strong> for Thursday's surprise, Your Highness! 🤍</p>
+            </div>
+        </div>
+
+        <!-- Step 1: Entry Gate Question with jioThursday.png at the top -->
+        <div id="day4-step1" class="card">
+            <div class="top-meta-row">
+                <span class="disclaimer-tag">⚠️ Royal Protocol</span>
+                <span class="insta-tag">Secured Access ✨</span>
+            </div>
+            
+            <!-- jioThursday Image Display inside Step 1 Card -->
+            <div style="margin-bottom: 20px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 5px 15px rgba(0,0,0,0.5);">
+                <img src="../images/jioThursday.png" alt="Thursday Memory" style="width: 100%; display: block; max-height: 200px; object-fit: cover;">
+            </div>
+
+            <p class="question">To cross the threshold into Your Highness's private sanctuary... authenticate your residence number. 🏡✨</p>
+            <input type="text" id="entryInput" placeholder="Enter door code..." autocomplete="off">
+            <p id="entryError" class="error hidden">Access Denied. Biometric mismatch—only the true resident of this sanctuary holds the key... 🗝️🚫</p>
+            <button onclick="checkEntry()">Authorize Access</button>
+        </div>
+
+        <!-- Step 2: Missing Meter (0-100%, Must be >= 90) -->
+        <div id="day4-step2" class="card hidden">
+            <div class="top-meta-row">
+                <span class="disclaimer-tag">⚠️ Day 1 Audit</span>
+                <span class="insta-tag">Missing Meter 📊</span>
+            </div>
+            
+            <p class="question">As the dust settles on the first full day away from the office realm... honestly measure your heart: what percentage are you missing me right now? 🥺🤍</p>
+            <input type="number" id="missingInput" placeholder="Enter percentage (e.g. 95)..." min="0" max="100" autocomplete="off">
+            <p id="missingError" class="error hidden" style="color: #f472b6; margin-top: 15px; font-size: 14px; line-height: 1.5;"></p>
+            <button onclick="checkMissingScore()" style="margin-top: 15px;">Calibrate Score</button>
+        </div>
+
+        <!-- Step 3: Travel Vibe Check -->
+        <div id="day4-step3" class="card hidden">
+            <div class="top-meta-row">
+                <span class="disclaimer-tag">⚠️ Horizon Check</span>
+                <span class="insta-tag">Chapter 4 ✨</span>
+            </div>
+            
+            <p class="question">How is the new horizon treating you so far, Princess?</p>
+            
+            <div class="button-group" style="flex-direction: column; gap: 10px;">
+                <button onclick="day4Choice(1)">Discovering breathtaking sights... yet wishing you were here to see them 🏔️</button>
+                <button onclick="day4Choice(2)" class="alt-button">Enjoying the escape, but secretly missing my favorite daily distraction 🙈</button>
+            </div>
+            <p id="day4Msg1" class="error hidden" style="color: #c084fc; margin-top: 15px; font-size: 14px;"></p>
+        </div>
+
+        <!-- Step 4: Final Inquiry -->
+        <div id="day4-step4" class="card hidden">
+            <div class="top-meta-row">
+                <span class="disclaimer-tag">⚠️ Final Inquiry</span>
+                <span class="insta-tag">The Journey Ahead 🧭</span>
+            </div>
+            
+            <p class="question">As we step into tomorrow's adventures... do you promise to keep me in your back pocket through every single view? 🤫✨</p>
+            
+            <div class="button-group" style="flex-direction: column; gap: 10px;">
+                <button onclick="day4Finish(1)">Always. You're my favorite co-pilot, miles away or right here 🚀🤍</button>
+                <button onclick="day4Finish(2)" class="alt-button">I wouldn't dare explore without checking in with you first 😉</button>
+            </div>
+            <p id="day4Msg2" class="error hidden" style="color: #f472b6; margin-top: 15px; font-size: 14px;"></p>
+        </div>
+
+        <!-- Step 5: Grand Finale with Coldplay Music & Romantic Note -->
+        <div id="day4-step5" class="card hidden">
+            <h3 class="success-title">Thursday's Melody 🎵</h3>
+            <p style="font-size: 14px; color: #aaa; margin-bottom: 15px;">A resonance across the distance...</p>
+            
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/YykjpeuMNEk" title="Coldplay - Hymn For The Weekend" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            
+            <!-- Highlighted Travel Message Card -->
+            <div class="travel-highlight-card">
+                <p style="font-size: 15px; color: #fff; line-height: 1.6; font-weight: 400;">
+                    First chapter of exploration written into the stars... <br>
+                    <span style="color: #f472b6; font-weight: 600;">Have the most extraordinary rest of your journey, Your Highness. I'm right here cheering you on! 🤍✨</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web3Forms Tracking Form for Thursday -->
+    <form action="https://api.web3forms.com/submit" method="POST" id="trackingForm" class="hidden">
+        <input type="hidden" name="access_key" value="c894bad1-2469-43c6-a4a9-91121ee97de3">
+        <input type="hidden" name="subject" value="Thursday Responses - Jio Space">
+        <input type="hidden" name="all_responses" id="combinedResponses" value="">
+    </form>
+
+    <script>
+        let historyStack = [];
+        let day4Choices = {
+            day: "Thursday",
+            entryPassed: "Apartment 621 Verified",
+            missingScore: "",
+            q1: "",
+            q2: ""
+        };
+
+        window.onload = () => {
+            const now = new Date();
+            const currentDay = now.getDate(); 
+            const currentMonth = now.getMonth() + 1;
+            const currentHour = now.getHours();
+            
+            // Production check: Only lock if it is BEFORE Thursday Sept 17 at 10:00 AM.
+            // Once Thursday starts, it remains fully open and accessible anytime!
+            const testBypass = false; 
+            const isBeforeUnlock = (currentMonth < 9 || currentDay < 17 || (currentDay === 17 && currentHour < 10));
+
+            if (!testBypass && isBeforeUnlock) {
+                document.getElementById("day4-timelock").classList.add("active");
+                historyStack = ['day4-timelock'];
+                updateProgress(0);
+            } else {
+                document.getElementById("day4-step1").classList.add("active");
+                historyStack = ['day4-step1'];
+                updateProgress(20);
+            }
+        };
+
+        function checkEntry() {
+            const inputField = document.getElementById("entryInput");
+            const errorMsg = document.getElementById("entryError");
+            const answer = inputField.value.trim();
+            
+            if (answer === "621") {
+                errorMsg.classList.add("hidden");
+                updateProgress(40);
+                navigateTo("day4-step2");
+            } else {
+                inputField.classList.add("shake");
+                errorMsg.classList.remove("hidden");
+                setTimeout(() => inputField.classList.remove("shake"), 500);
+            }
+        }
+
+        function checkMissingScore() {
+            const inputField = document.getElementById("missingInput");
+            const errorMsg = document.getElementById("missingError");
+            const score = parseInt(inputField.value.trim());
+
+            if (isNaN(score)) {
+                errorMsg.innerText = "Please enter a valid numeric value, Your Highness! 🤍";
+                errorMsg.classList.remove("hidden");
+                return;
+            }
+
+            if (score < 90) {
+                inputField.classList.add("shake");
+                errorMsg.innerText = "⚠️ Protocol Alert: Anything below 90% triggers a security lockdown! Royal decree demands a much higher, more accurate evaluation of your missing meter... 😉🤍";
+                errorMsg.classList.remove("hidden");
+                setTimeout(() => inputField.classList.add("shake"), 500);
+            } else {
+                errorMsg.classList.add("hidden");
+                day4Choices.missingScore = score + "%";
+                updateProgress(60);
+                navigateTo("day4-step3");
+            }
+        }
+
+        function day4Choice(option) {
+            day4Choices.q1 = option === 1 ? "Q1: Breathtaking sights wishing you were here" : "Q1: Enjoying escape, missing distraction";
+            
+            const msg = document.getElementById("day4Msg1");
+            msg.innerText = option === 1 ? "Soak it all in, Princess. The views are lucky to have you 🏔️✨" : "Mutual feeling across the map! Unlocking final step... 🤍";
+            msg.classList.remove("hidden");
+            updateProgress(80);
+            setTimeout(() => navigateTo("day4-step4"), 1300);
+        }
+
+        function day4Finish(option) {
+            day4Choices.q2 = option === 1 ? "Q2: Always my favorite co-pilot" : "Q2: Wouldn't explore without checking in";
+            
+            sendDay4EmailBundle();
+
+            const msg = document.getElementById("day4Msg2");
+            msg.innerText = "Thursday's melody incoming... enjoy! 🎵";
+            msg.classList.remove("hidden");
+            updateProgress(100);
+            setTimeout(() => {
+                navigateTo("day4-step5");
+                startFallingFlowers();
+            }, 1300);
+        }
+
+        function updateProgress(percent) {
+            const bar = document.getElementById("progressBar");
+            if (bar) bar.style.width = percent + "%";
+        }
+
+        function sendDay4EmailBundle() {
+            const summaryString = `Entry: ${day4Choices.entryPassed}\nMissing Score: ${day4Choices.missingScore}\nQ1: ${day4Choices.q1}\nQ2: ${day4Choices.q2}`;
+            const field = document.getElementById("combinedResponses");
+            if (field) {
+                field.value = summaryString;
+
+                const emailTestBypass = false; 
+                if (emailTestBypass) {
+                    console.log("Test mode active: Email suppressed.\n" + summaryString);
+                    return; 
+                }
+
+                const form = document.getElementById('trackingForm');
+                if (form) {
+                    fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(err => console.log(err));
+                }
+            }
+        }
+
+        function navigateTo(nextId) {
+            const currentId = historyStack[historyStack.length - 1];
+            historyStack.push(nextId);
+            fadeTransition(currentId, nextId);
+        }
+
+        function globalBack() {
+            if (historyStack.length > 1) {
+                const currentId = historyStack.pop();
+                const previousId = historyStack[historyStack.length - 1];
+                fadeTransition(currentId, previousId);
+                
+                if (currentId === 'day4-step5') updateProgress(80);
+                else if (currentId === 'day4-step4') updateProgress(60);
+                else if (currentId === 'day4-step3') updateProgress(40);
+                else if (currentId === 'day4-step2') updateProgress(20);
+            } else {
+                window.location.href = "../index.html";
+            }
+        }
+
+        function startFallingFlowers() {
+            const symbols = ['🌸', '🪷', '✨', '🤍', '💮'];
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.className = 'falling-flower';
+                flower.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                flower.style.fontSize = (Math.random() * 10 + 18) + 'px';
+                document.body.appendChild(flower);
+                setTimeout(() => flower.remove(), 6000);
+            }, 300);
+        }
+
+        function fadeTransition(hideId, showId) {
+            const h = document.getElementById(hideId);
+            const s = document.getElementById(showId);
+            h.classList.remove("active");
+            setTimeout(() => {
+                h.classList.add("hidden");
+                s.classList.remove("hidden");
+                setTimeout(() => s.classList.add("active"), 50);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
