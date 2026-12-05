@@ -53,6 +53,75 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Section Cards inside What's New */
+        .section-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin: 0;
+        }
+
+        .section-badge {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(244, 114, 182, 0.15);
+            color: #f472b6;
+            border: 1px solid rgba(244, 114, 182, 0.3);
+        }
+
+        .section-badge.christmas {
+            background: rgba(74, 222, 128, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        /* Video Grid */
+        .video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .video-item {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .video-label {
+            font-size: 13px;
+            color: #ddd;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .video-item video {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+            background: #000;
+        }
+
         /* History Item Styling */
         .date-btn.history-item {
             border-color: rgba(255, 255, 255, 0.12);
@@ -62,15 +131,6 @@
             border-color: rgba(244, 114, 182, 0.5);
             box-shadow: 0 0 15px rgba(244, 114, 182, 0.15);
             transform: translateY(-2px);
-        }
-
-        /* New Feature Teaser Box */
-        .new-feature-box {
-            text-align: center;
-            padding: 30px 20px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed rgba(244, 114, 182, 0.35);
         }
     </style>
 </head>
@@ -85,15 +145,57 @@
                 <button class="tab-btn" onclick="switchTab('history', this)">📜 History (5 Days)</button>
             </div>
 
-            <!-- TAB 1: NEW EXPERIENCE -->
+            <!-- TAB 1: WHAT'S NEW -->
             <div id="tab-new" class="tab-content active-content">
-                <div class="new-feature-box">
-                    <div style="font-size: 36px; margin-bottom: 10px;">🎁</div>
-                    <h3 style="color: #fff; margin-bottom: 8px;">Something New, Your Highness</h3>
-                    <p style="color: #aaa; font-size: 14px; line-height: 1.6;">
-                        A brand-new chapter is being crafted right here. Stay tuned, Princess! 🤍✨
-                    </p>
+                
+                <!-- SECTION 1: VACATION (3 VIDEOS) -->
+                <div class="section-card">
+                    <div class="section-header" onclick="toggleSection('vacation-body')">
+                        <h3 class="section-title">✈️ Vacation</h3>
+                        <span class="section-badge">3 Videos 🎬</span>
+                    </div>
+                    
+                    <div id="vacation-body" class="video-list">
+                        <div class="video-item">
+                            <p class="video-label">1. Moment One ✨</p>
+                            <video controls playsinline preload="metadata">
+                                <source src="videos/vacation1.mp4" type="video/mp4">
+                                Your browser does not support video playback.
+                            </video>
+                        </div>
+
+                        <div class="video-item">
+                            <p class="video-label">2. Moment Two 🌊</p>
+                            <video controls playsinline preload="metadata">
+                                <source src="videos/vacation2.mp4" type="video/mp4">
+                                Your browser does not support video playback.
+                            </video>
+                        </div>
+
+                        <div class="video-item">
+                            <p class="video-label">3. Moment Three 🤍</p>
+                            <video controls playsinline preload="metadata">
+                                <source src="videos/vacation3.mp4" type="video/mp4">
+                                Your browser does not support video playback.
+                            </video>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- SECTION 2: UPCOMING CHRISTMAS -->
+                <div class="section-card">
+                    <div class="section-header" onclick="toggleSection('christmas-body')">
+                        <h3 class="section-title">🎄 Upcoming Christmas</h3>
+                        <span class="section-badge christmas">Coming Soon ❄️</span>
+                    </div>
+                    
+                    <div id="christmas-body" style="margin-top: 14px; display: none;">
+                        <p style="font-size: 14px; color: #bbb; line-height: 1.6; margin: 0;">
+                            Something festive is on the way, Your Highness. Check back soon for your Christmas surprise! 🎅✨
+                        </p>
+                    </div>
+                </div>
+
             </div>
 
             <!-- TAB 2: 5-DAY ARCHIVE / HISTORY -->
@@ -134,13 +236,19 @@
 
     <script>
         function switchTab(tabName, clickedBtn) {
-            // Remove active state from all buttons & contents
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active-tab'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active-content'));
 
-            // Activate selected tab
             clickedBtn.classList.add('active-tab');
             document.getElementById('tab-' + tabName).classList.add('active-content');
+        }
+
+        function toggleSection(bodyId) {
+            const el = document.getElementById(bodyId);
+            el.style.display = (el.style.display === 'none') ? 'flex' : 'none';
+            if (bodyId === 'christmas-body' && el.style.display === 'flex') {
+                el.style.display = 'block';
+            }
         }
     </script>
 </body>
