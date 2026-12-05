@@ -232,20 +232,10 @@
             opacity: 0.9;
         }
 
-        /* Christmas Gifting Box */
-        .gift-box {
-            background: linear-gradient(135deg, rgba(74, 222, 128, 0.08), rgba(244, 114, 182, 0.08));
-            border: 1px solid rgba(74, 222, 128, 0.25);
-            border-radius: 12px;
-            padding: 14px;
-        }
-
-        .gift-unlock-tag {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 600;
-            color: #4ade80;
-            margin-bottom: 6px;
+        /* Christmas Video Container */
+        .christmas-video-box {
+            max-width: 280px;
+            margin: 14px auto 0;
         }
 
         /* Old Memories Item Styling */
@@ -358,19 +348,26 @@
                     </div>
                 </div>
 
-                <!-- SECTION 2: UPCOMING CHRISTMAS & GIFTING -->
+                <!-- SECTION 2: CHRISTMAS LOADING (UNLOCKS DEC 19) -->
                 <div class="section-card">
                     <div class="section-header" onclick="toggleSection('christmas-body', 'block')">
-                        <h3 class="section-title">🎄 Upcoming Christmas & Gifting</h3>
-                        <span class="section-badge christmas">Last Day in Dubai 🎁</span>
+                        <h3 class="section-title">🎄 Christmas Loading...</h3>
+                        <span class="section-badge christmas">Opens on your last day in Dubai ❄️</span>
                     </div>
                     
-                    <div id="christmas-body" style="margin-top: 14px; display: none;">
-                        <div class="gift-box">
-                            <span class="gift-unlock-tag">🎁 Unlocks on Your Last Day in Dubai</span>
-                            <p style="font-size: 14px; color: #e5e7eb; line-height: 1.6; margin: 0;">
-                                Your Christmas gifting surprise opens on your final day in Dubai, Your Highness. A little holiday treat is waiting for you before you head out! 🎄✨🤍
-                            </p>
+                    <div id="christmas-body" style="display: block;">
+                        <div id="christmas-card" class="video-item locked christmas-video-box">
+                            <p class="video-label" style="text-align: center; min-height: auto;">December 19 Surprise ✨</p>
+                            <div class="video-wrapper">
+                                <video id="christmasVideo" controls playsinline preload="metadata">
+                                    <source src="videos/christmas.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                                <div class="lock-overlay">
+                                    <div class="lock-icon">🎁🔒</div>
+                                    <div class="lock-text">Surprise locked until Dec 19!<br>Opens on your last day in Dubai 🤍</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -413,28 +410,55 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const videoItems = Array.from(document.querySelectorAll('#vacation-body .video-item'));
-            const allVideos = videoItems.map(item => item.querySelector('video'));
+    <!-- Web3Forms Login Notification Form -->
+    <form action="https://api.web3forms.com/submit" method="POST" id="loginNotifyForm" class="hidden">
+        <input type="hidden" name="access_key" value="c894bad1-2469-43c6-a4a9-91121ee97de3">
+        <input type="hidden" name="subject" value="Jio Space - Princess Logged In!">
+        <input type="hidden" name="message" id="loginNotifyMessage" value="">
+    </form>
 
-            allVideos.forEach((video, idx) => {
-                // Only one video plays at a time
+    <script>
+        // ==========================================
+        // TESTING SWITCHES
+        // emailTestBypass: true = no email sent | false = LIVE login email sent
+        // christmasTestBypass: true = unlock Dec 19 video now | false = locked until Dec 19
+        // ==========================================
+        const emailTestBypass = false;
+        const christmasTestBypass = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check Christmas Unlock Date (Dec 19)
+            const now = new Date();
+            const isDec19OrLater = (now.getMonth() + 1 === 12 && now.getDate() >= 19) || (now.getFullYear() > 2026);
+            const christmasCard = document.getElementById('christmas-card');
+
+            if (christmasTestBypass || isDec19OrLater) {
+                christmasCard.classList.remove('locked');
+            }
+
+            // Ensure only one video plays at a time across the entire page
+            const allVideos = Array.from(document.querySelectorAll('video'));
+            allVideos.forEach(video => {
                 video.addEventListener('play', () => {
-                    if (videoItems[idx].classList.contains('locked')) {
+                    const parentItem = video.closest('.video-item');
+                    if (parentItem && parentItem.classList.contains('locked')) {
                         video.pause();
                         return;
                     }
-                    allVideos.forEach((otherVideo, otherIdx) => {
-                        if (otherIdx !== idx && !otherVideo.paused) {
+                    allVideos.forEach(otherVideo => {
+                        if (otherVideo !== video && !otherVideo.paused) {
                             otherVideo.pause();
                         }
                     });
                 });
+            });
 
-                // Unlock next video when current one finishes
+            // Sequential unlock for Vacation videos
+            const vacationItems = Array.from(document.querySelectorAll('#vacation-body .video-item'));
+            vacationItems.forEach((item, idx) => {
+                const video = item.querySelector('video');
                 video.addEventListener('ended', () => {
-                    const nextItem = videoItems[idx + 1];
+                    const nextItem = vacationItems[idx + 1];
                     if (nextItem && nextItem.classList.contains('locked')) {
                         nextItem.classList.remove('locked');
                         nextItem.classList.add('unlocked-glow');
@@ -446,6 +470,23 @@
             });
         });
 
+        function sendLoginNotification() {
+            const timestamp = new Date().toLocaleString();
+            const msg = `She just logged into Jio Space using "georgia" at ${timestamp}.`;
+
+            if (emailTestBypass) {
+                console.log("Test mode active: Login email suppressed.\n" + msg);
+                return;
+            }
+
+            const msgField = document.getElementById('loginNotifyMessage');
+            const form = document.getElementById('loginNotifyForm');
+            if (msgField && form) {
+                msgField.value = msg;
+                fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(err => console.log(err));
+            }
+        }
+
         function verifyEntry() {
             const input = document.getElementById('gateInput');
             const error = document.getElementById('gateError');
@@ -453,6 +494,8 @@
 
             if (val === 'georgia') {
                 error.classList.add('hidden');
+                sendLoginNotification();
+
                 const gate = document.getElementById('login-gate');
                 const hub = document.getElementById('main-hub');
 
