@@ -538,11 +538,11 @@
                                 type="text"
                                 id="vacationReplyInput"
                                 class="pencil-input"
-                                placeholder="Jot down a thought..."
+                                placeholder="Note down a thought..."
                                 autocomplete="off"
                                 onkeydown="if(event.key==='Enter') saveVacationReply()"
                             >
-                            <button type="button" class="pencil-save-btn" onclick="saveVacationReply()">✏️ Jot Note</button>
+                            <button type="button" class="pencil-save-btn" onclick="saveVacationReply()">✏️ Jio Note</button>
                         </div>
                         <div id="vacationReplyStatus" class="pencil-feedback"></div>
                     </div>
@@ -729,7 +729,7 @@
 
             if (!text) {
                 status.style.color = '#fca5a5';
-                status.innerText = 'Nothing jotted down yet ✏️';
+                status.innerText = 'Nothing Notted down yet ✏️';
                 return;
             }
 
@@ -737,7 +737,7 @@
             markActivity();
 
             status.style.color = '#fde68a';
-            status.innerText = '✏️ Note jotted down!';
+            status.innerText = '✏️ Note Notted down!';
         }
 
         function reactVideo(btn, emoji) {
