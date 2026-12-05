@@ -126,10 +126,10 @@
             border: 1px solid rgba(74, 222, 128, 0.3);
         }
 
-        /* 2x2 Side-by-Side Video Grid */
+        /* 2-Column Side-by-Side Video Grid (Row 1: 1 & 2 | Row 2: 3 & 4) */
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 14px;
             margin-top: 16px;
         }
@@ -168,6 +168,22 @@
             background: #000;
             aspect-ratio: 9 / 16;
             object-fit: cover;
+        }
+
+        /* Christmas Gifting Box */
+        .gift-box {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.08), rgba(244, 114, 182, 0.08));
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .gift-unlock-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #4ade80;
+            margin-bottom: 6px;
         }
 
         /* Old Memories Item Styling */
@@ -210,7 +226,7 @@
             <!-- TAB 1: WHAT'S NEW -->
             <div id="tab-new" class="tab-content active-content">
                 
-                <!-- SECTION 1: VACATION (4 VIDEOS) -->
+                <!-- SECTION 1: VACATION (4 DISTINCT VIDEOS IN 2x2 GRID) -->
                 <div class="section-card">
                     <div class="section-header" onclick="toggleSection('vacation-body', 'grid')">
                         <h3 class="section-title">✈️ Vacation</h3>
@@ -219,7 +235,7 @@
                     
                     <div id="vacation-body" class="video-grid">
                         <div class="video-item">
-                            <p class="video-label">1. Jio's Takeoff Prep & Immigration 🧳</p>
+                            <p class="video-label">1. Packing & Immigration Run 🧳</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation1.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -227,7 +243,7 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">2. Up in the Clouds 🛫</p>
+                            <p class="video-label">2. Liftoff & Skyward Views 🛫</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation2.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -235,7 +251,7 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">3. Watching From the Terminal 👀</p>
+                            <p class="video-label">3. Looking Out From the Terminal 👀</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation3.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -243,7 +259,7 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">4. Already Missing You 🤍</p>
+                            <p class="video-label">4. Missing You Every Mile 🤍</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation4.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -252,17 +268,20 @@
                     </div>
                 </div>
 
-                <!-- SECTION 2: UPCOMING CHRISTMAS -->
+                <!-- SECTION 2: UPCOMING CHRISTMAS & GIFTING -->
                 <div class="section-card">
                     <div class="section-header" onclick="toggleSection('christmas-body', 'block')">
-                        <h3 class="section-title">🎄 Upcoming Christmas</h3>
-                        <span class="section-badge christmas">Coming Soon ❄️</span>
+                        <h3 class="section-title">🎄 Upcoming Christmas & Gifting</h3>
+                        <span class="section-badge christmas">Last Day in Dubai 🎁</span>
                     </div>
                     
                     <div id="christmas-body" style="margin-top: 14px; display: none;">
-                        <p style="font-size: 14px; color: #bbb; line-height: 1.6; margin: 0;">
-                            Something festive is on the way, Your Highness. Check back soon for your Christmas surprise! 🎅✨
-                        </p>
+                        <div class="gift-box">
+                            <span class="gift-unlock-tag">🎁 Unlocks on Your Last Day in Dubai</span>
+                            <p style="font-size: 14px; color: #e5e7eb; line-height: 1.6; margin: 0;">
+                                Your Christmas gifting surprise opens on your final day in Dubai, Your Highness. A little holiday treat is waiting for you before you head out! 🎄✨🤍
+                            </p>
+                        </div>
                     </div>
                 </div>
 
