@@ -38,6 +38,50 @@
             vertical-align: baseline;
         }
 
+        /* Hub Top Bar: Last Visited + Go Back to Login */
+        .hub-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .last-visited-pill {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin: 0;
+        }
+
+        .last-visited-pill span {
+            color: #f9a8d4;
+            font-weight: 500;
+        }
+
+        .back-login-btn {
+            width: auto !important;
+            padding: 6px 12px !important;
+            margin: 0 !important;
+            font-size: 12px !important;
+            font-weight: 600;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.07) !important;
+            color: #f3e8ff !important;
+            border: 1px solid rgba(244, 114, 182, 0.35) !important;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .back-login-btn:hover {
+            background: rgba(244, 114, 182, 0.2) !important;
+            border-color: #f472b6 !important;
+        }
+
         /* Tab Switcher Styling */
         .tab-bar {
             display: flex;
@@ -418,6 +462,12 @@
 
         <!-- MAIN HUB (HIDDEN UNTIL VERIFIED) -->
         <div id="main-hub" class="card hidden">
+            <!-- Top Bar: Last Visited Time + Back to Login -->
+            <div class="hub-topbar">
+                <p class="last-visited-pill">🕒 Last visited: <span id="lastVisitedDisplay">Just now</span></p>
+                <button type="button" class="back-login-btn" onclick="goBackToLogin()">← Login Gate</button>
+            </div>
+
             <!-- Tab Navigation -->
             <div class="tab-bar">
                 <button class="tab-btn active-tab" onclick="switchTab('new', this)">✨ What's New</button>
@@ -635,11 +685,13 @@
         // ==========================================
         const emailTestBypass = false;
         const christmasTestBypass = false;
+        const LAST_VISIT_STORAGE_KEY = 'jioSpaceLastVisitedTime';
 
         // Consolidated Session State (Saves Monthly Email Quota)
         const sessionState = {
             loggedIn: false,
             loginTime: null,
+            lastVisitedTime: new Date().toLocaleString(),
             failedAttempts: [],
             watchedClips: [],
             reactions: {},
@@ -649,7 +701,39 @@
             idleTimer: null
         };
 
+        function updateLastVisitedTimestamp(persistToStorage = true) {
+            const nowStr = new Date().toLocaleString();
+            sessionState.lastVisitedTime = nowStr;
+
+            const displayEl = document.getElementById('lastVisitedDisplay');
+            if (displayEl) {
+                displayEl.textContent = nowStr;
+            }
+
+            if (persistToStorage) {
+                try {
+                    localStorage.setItem(LAST_VISIT_STORAGE_KEY, nowStr);
+                } catch (e) {
+                    // Ignore storage restrictions in private browsing
+                }
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            // Show saved previous visit if present, otherwise current session timestamp
+            let savedVisit = null;
+            try {
+                savedVisit = localStorage.getItem(LAST_VISIT_STORAGE_KEY);
+            } catch (e) {
+                savedVisit = null;
+            }
+
+            const displayEl = document.getElementById('lastVisitedDisplay');
+            if (displayEl) {
+                displayEl.textContent = savedVisit || new Date().toLocaleString();
+            }
+            sessionState.lastVisitedTime = new Date().toLocaleString();
+
             // Check Christmas Unlock Date (Dec 19)
             const now = new Date();
             const isDec19OrLater = (now.getMonth() + 1 === 12 && now.getDate() >= 19) || (now.getFullYear() > 2026);
@@ -677,8 +761,8 @@
                     const clipName = parentItem ? parentItem.getAttribute('data-clip') : 'Video';
                     if (clipName && !sessionState.watchedClips.includes(clipName)) {
                         sessionState.watchedClips.push(clipName);
-                        markActivity();
                     }
+                    markActivity();
                 });
             });
 
@@ -695,22 +779,47 @@
                             nextItem.classList.remove('unlocked-glow');
                         }, 1800);
                     }
+                    markActivity();
                 });
             });
 
             // Flush consolidated notification when user leaves/hides the tab or page
             document.addEventListener('visibilitychange', () => {
+                updateLastVisitedTimestamp(true);
                 if (document.visibilityState === 'hidden') {
                     flushSessionSummary('Tab hidden / left page');
                 }
             });
 
             window.addEventListener('pagehide', () => {
+                updateLastVisitedTimestamp(true);
                 flushSessionSummary('Page closed / navigated away');
             });
         });
 
+        function goBackToLogin() {
+            // Pause any playing video when returning to the login gate
+            document.querySelectorAll('video').forEach(v => v.pause());
+            updateLastVisitedTimestamp(true);
+
+            const hub = document.getElementById('main-hub');
+            const gate = document.getElementById('login-gate');
+            const input = document.getElementById('gateInput');
+            const error = document.getElementById('gateError');
+
+            if (input) input.value = '';
+            if (error) error.classList.add('hidden');
+
+            hub.classList.remove('active');
+            setTimeout(() => {
+                hub.classList.add('hidden');
+                gate.classList.remove('hidden');
+                setTimeout(() => gate.classList.add('active'), 50);
+            }, 300);
+        }
+
         function markActivity() {
+            updateLastVisitedTimestamp(true);
             sessionState.hasNewActivity = true;
             sessionState.summarySent = false;
 
@@ -775,16 +884,19 @@
                 `Jio Space Consolidated Activity Report`,
                 `------------------------------------`,
                 `Logged In: ${sessionState.loggedIn ? `Yes (${sessionState.loginTime})` : 'No'}`,
+                `Last Visited Time: ${sessionState.lastVisitedTime}`,
                 `Failed Gate Attempts: ${failedText}`,
                 `Videos Started/Watched: ${watchedText}`,
                 `Reactions:\n${reactionLines}`,
                 `Pencil Note: ${sessionState.replyNote ? `"${sessionState.replyNote}"` : 'None'}`,
                 `Trigger: ${exitReason}`,
-                `Timestamp: ${new Date().toLocaleString()}`
+                `Report Sent At: ${new Date().toLocaleString()}`
             ].join('\n');
         }
 
         function flushSessionSummary(exitReason = 'Session update') {
+            updateLastVisitedTimestamp(true);
+
             if (!sessionState.hasNewActivity || sessionState.summarySent) {
                 return;
             }
@@ -858,6 +970,7 @@
 
             clickedBtn.classList.add('active-tab');
             document.getElementById('tab-' + tabName).classList.add('active-content');
+            markActivity();
         }
 
         function toggleSection(bodyId, displayType, arrowId) {
@@ -869,6 +982,7 @@
             if (arrow) {
                 arrow.classList.toggle('open', isHidden);
             }
+            markActivity();
         }
     </script>
 </body>
