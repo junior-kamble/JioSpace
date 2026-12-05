@@ -160,12 +160,12 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.35s ease;
         }
 
-        .video-item:hover {
-            transform: translateY(-2px);
-            border-color: rgba(244, 114, 182, 0.35);
+        .video-item.unlocked-glow {
+            border-color: rgba(244, 114, 182, 0.65);
+            box-shadow: 0 0 20px rgba(244, 114, 182, 0.25);
         }
 
         .video-label {
@@ -177,13 +177,59 @@
             min-height: 32px;
         }
 
-        .video-item video {
-            width: 100%;
+        /* Wrapper for Blur Overlay on Locked Videos */
+        .video-wrapper {
+            position: relative;
             border-radius: 8px;
-            display: block;
+            overflow: hidden;
             background: #000;
             aspect-ratio: 9 / 16;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            display: block;
             object-fit: cover;
+            transition: filter 0.45s ease, transform 0.45s ease;
+        }
+
+        .video-item.locked .video-wrapper video {
+            filter: blur(14px) brightness(0.55);
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        .lock-overlay {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px;
+            background: rgba(10, 12, 22, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 2;
+            user-select: none;
+        }
+
+        .video-item.locked .lock-overlay {
+            display: flex;
+        }
+
+        .lock-icon {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .lock-text {
+            font-size: 11px;
+            color: #f9fafb;
+            font-weight: 500;
+            line-height: 1.35;
+            opacity: 0.9;
         }
 
         /* Christmas Gifting Box */
@@ -242,7 +288,7 @@
             <!-- TAB 1: WHAT'S NEW -->
             <div id="tab-new" class="tab-content active-content">
                 
-                <!-- SECTION 1: VACATION (4 VIDEOS IN 1 ROW) -->
+                <!-- SECTION 1: VACATION (4 SEQUENTIAL VIDEOS IN 1 ROW) -->
                 <div class="section-card">
                     <div class="section-header" onclick="toggleSection('vacation-body', 'grid')">
                         <h3 class="section-title">✈️ Vacation</h3>
@@ -250,36 +296,64 @@
                     </div>
                     
                     <div id="vacation-body" class="video-grid">
-                        <div class="video-item">
+                        <!-- Video 1 (Unlocked First) -->
+                        <div class="video-item" data-index="0">
                             <p class="video-label">1. Jio's Takeoff Prep & Immigration 🧳</p>
-                            <video controls playsinline preload="metadata">
-                                <source src="videos/vacation1.mp4" type="video/mp4">
-                                Your browser does not support video playback.
-                            </video>
+                            <div class="video-wrapper">
+                                <video controls playsinline preload="metadata">
+                                    <source src="videos/vacation1.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                                <div class="lock-overlay">
+                                    <div class="lock-icon">🔒</div>
+                                    <div class="lock-text">Finish previous clip to unlock</div>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="video-item">
+                        <!-- Video 2 (Blurred Until Video 1 Ends) -->
+                        <div class="video-item locked" data-index="1">
                             <p class="video-label">2. Up in the Clouds 🛫</p>
-                            <video controls playsinline preload="metadata">
-                                <source src="videos/vacation2.mp4" type="video/mp4">
-                                Your browser does not support video playback.
-                            </video>
+                            <div class="video-wrapper">
+                                <video controls playsinline preload="metadata">
+                                    <source src="videos/vacation2.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                                <div class="lock-overlay">
+                                    <div class="lock-icon">🔒</div>
+                                    <div class="lock-text">Finish Clip 1 to unlock</div>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="video-item">
+                        <!-- Video 3 (Blurred Until Video 2 Ends) -->
+                        <div class="video-item locked" data-index="2">
                             <p class="video-label">3. Me Watching From the Terminal 👀</p>
-                            <video controls playsinline preload="metadata">
-                                <source src="videos/vacation3.mp4" type="video/mp4">
-                                Your browser does not support video playback.
-                            </video>
+                            <div class="video-wrapper">
+                                <video controls playsinline preload="metadata">
+                                    <source src="videos/vacation3.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                                <div class="lock-overlay">
+                                    <div class="lock-icon">🔒</div>
+                                    <div class="lock-text">Finish Clip 2 to unlock</div>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="video-item">
-                            <p class="video-label">4. Me Missing You 😢</p>
-                            <video controls playsinline preload="metadata">
-                                <source src="videos/vacation4.mp4" type="video/mp4">
-                                Your browser does not support video playback.
-                            </video>
+                        <!-- Video 4 (Blurred Until Video 3 Ends) -->
+                        <div class="video-item locked" data-index="3">
+                            <p class="video-label">4. You Never Know 👀</p>
+                            <div class="video-wrapper">
+                                <video controls playsinline preload="metadata">
+                                    <source src="videos/vacation4.mp4" type="video/mp4">
+                                    Your browser does not support video playback.
+                                </video>
+                                <div class="lock-overlay">
+                                    <div class="lock-icon">🔒</div>
+                                    <div class="lock-text">Finish Clip 3 to unlock</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -340,16 +414,34 @@
     </div>
 
     <script>
-        // Ensure only one video plays at a time
         document.addEventListener('DOMContentLoaded', () => {
-            const allVideos = document.querySelectorAll('video');
-            allVideos.forEach(video => {
+            const videoItems = Array.from(document.querySelectorAll('#vacation-body .video-item'));
+            const allVideos = videoItems.map(item => item.querySelector('video'));
+
+            allVideos.forEach((video, idx) => {
+                // Only one video plays at a time
                 video.addEventListener('play', () => {
-                    allVideos.forEach(otherVideo => {
-                        if (otherVideo !== video && !otherVideo.paused) {
+                    if (videoItems[idx].classList.contains('locked')) {
+                        video.pause();
+                        return;
+                    }
+                    allVideos.forEach((otherVideo, otherIdx) => {
+                        if (otherIdx !== idx && !otherVideo.paused) {
                             otherVideo.pause();
                         }
                     });
+                });
+
+                // Unlock next video when current one finishes
+                video.addEventListener('ended', () => {
+                    const nextItem = videoItems[idx + 1];
+                    if (nextItem && nextItem.classList.contains('locked')) {
+                        nextItem.classList.remove('locked');
+                        nextItem.classList.add('unlocked-glow');
+                        setTimeout(() => {
+                            nextItem.classList.remove('unlocked-glow');
+                        }, 1800);
+                    }
                 });
             });
         });
