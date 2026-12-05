@@ -32,9 +32,10 @@
 
         .gate-blank {
             display: inline-block;
-            border-bottom: 2px dashed #f472b6;
-            color: #f472b6;
-            padding: 0 8px;
+            min-width: 96px;
+            border-bottom: 1.5px solid rgba(244, 114, 182, 0.75);
+            padding: 0 6px;
+            vertical-align: baseline;
         }
 
         /* Tab Switcher Styling */
@@ -409,7 +410,7 @@
                 <span class="insta-tag">Jio Space ✨</span>
             </div>
 
-            <p class="gate-prompt">Princess of <span class="gate-blank">_______</span></p>
+            <p class="gate-prompt">Princess of <span class="gate-blank"></span></p>
             <input type="text" id="gateInput" placeholder="Fill in the blank..." autocomplete="off" onkeydown="if(event.key==='Enter') verifyEntry()">
             <p id="gateError" class="error hidden">Access denied! Only the real Princess knows this... 😉</p>
             <button onclick="verifyEntry()">Enter Space ✨</button>
