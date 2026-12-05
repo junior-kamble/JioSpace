@@ -502,9 +502,9 @@
                                 class="reply-input"
                                 placeholder="Write a quick reply or note..."
                                 autocomplete="off"
-                                onkeydown="if(event.key==='Enter') sendVacationReply()"
+                                onkeydown="if(event.key==='Enter') saveVacationReply()"
                             >
-                            <button type="button" class="reply-send-btn" onclick="sendVacationReply()">Send Reply 💌</button>
+                            <button type="button" class="reply-send-btn" onclick="saveVacationReply()">Save Reply 💌</button>
                         </div>
                         <div id="vacationReplyStatus" class="reply-feedback"></div>
                     </div>
@@ -579,21 +579,34 @@
         </div>
     </div>
 
-    <!-- Web3Forms Notification Form -->
-    <form action="https://api.web3forms.com/submit" method="POST" id="notifyForm" class="hidden">
+    <!-- Consolidated Web3Forms Notification Form (1 Email Per Session) -->
+    <form action="https://api.web3forms.com/submit" method="POST" id="sessionNotifyForm" class="hidden">
         <input type="hidden" name="access_key" value="c894bad1-2469-43c6-a4a9-91121ee97de3">
-        <input type="hidden" name="subject" id="notifySubject" value="Jio Space Activity">
-        <input type="hidden" name="message" id="notifyMessage" value="">
+        <input type="hidden" name="subject" id="sessionSubject" value="Jio Space - Session Summary">
+        <input type="hidden" name="message" id="sessionMessage" value="">
     </form>
 
     <script>
         // ==========================================
         // TESTING SWITCHES
-        // emailTestBypass: true = no email sent | false = LIVE email sent
+        // emailTestBypass: true = no email sent | false = LIVE consolidated email sent
         // christmasTestBypass: true = unlock Dec 19 video now | false = locked until Dec 19
         // ==========================================
         const emailTestBypass = false;
         const christmasTestBypass = false;
+
+        // Consolidated Session State (Saves Monthly Email Quota)
+        const sessionState = {
+            loggedIn: false,
+            loginTime: null,
+            failedAttempts: [],
+            watchedClips: [],
+            reactions: {}, // { "1. Jio's Takeoff Prep & Immigration": "🤍" }
+            replyNote: "",
+            hasNewActivity: false,
+            summarySent: false,
+            idleTimer: null
+        };
 
         document.addEventListener('DOMContentLoaded', () => {
             // Check Christmas Unlock Date (Dec 19)
@@ -605,7 +618,7 @@
                 christmasCard.classList.remove('locked');
             }
 
-            // Ensure only one video plays at a time across the entire page
+            // Ensure only one video plays at a time + track watched clips
             const allVideos = Array.from(document.querySelectorAll('video'));
             allVideos.forEach(video => {
                 video.addEventListener('play', () => {
@@ -619,6 +632,12 @@
                             otherVideo.pause();
                         }
                     });
+
+                    const clipName = parentItem ? parentItem.getAttribute('data-clip') : 'Video';
+                    if (clipName && !sessionState.watchedClips.includes(clipName)) {
+                        sessionState.watchedClips.push(clipName);
+                        markActivity();
+                    }
                 });
             });
 
@@ -637,9 +656,34 @@
                     }
                 });
             });
+
+            // Flush consolidated notification when user leaves/hides the tab or page
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
+                    flushSessionSummary('Tab hidden / left page');
+                }
+            });
+
+            window.addEventListener('pagehide', () => {
+                flushSessionSummary('Page closed / navigated away');
+            });
         });
 
-        function sendVacationReply() {
+        function markActivity() {
+            sessionState.hasNewActivity = true;
+            sessionState.summarySent = false; // Allow a new bundle if she resumes after a prior flush
+
+            // Reset 30-second inactivity timer so if she stops interacting and stays on the page,
+            // you still get 1 clean consolidated update
+            if (sessionState.idleTimer) {
+                clearTimeout(sessionState.idleTimer);
+            }
+            sessionState.idleTimer = setTimeout(() => {
+                flushSessionSummary('Paused / inactive on page');
+            }, 30000);
+        }
+
+        function saveVacationReply() {
             const input = document.getElementById('vacationReplyInput');
             const status = document.getElementById('vacationReplyStatus');
             const text = input.value.trim();
@@ -650,14 +694,11 @@
                 return;
             }
 
-            sendNotification(
-                'Jio Space - Vacation Video Reply',
-                `She wrote a reply under the Vacation videos:\n"${text}"\n\nTime: ${new Date().toLocaleString()}`
-            );
+            sessionState.replyNote = text;
+            markActivity();
 
-            input.value = '';
             status.style.color = '#4ade80';
-            status.innerText = 'Sent to your inbox, Princess! 🤍✨';
+            status.innerText = 'Saved to your note! Included in your update 🤍✨';
         }
 
         function reactVideo(btn, emoji) {
@@ -667,31 +708,78 @@
             card.querySelectorAll('.react-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
 
+            const clipName = card.getAttribute('data-clip') || 'Video';
+            sessionState.reactions[clipName] = emoji;
+
             const statusEl = card.querySelector('.react-status');
             if (statusEl) {
-                statusEl.innerText = `Reacted ${emoji}`;
+                statusEl.innerText = `Selected ${emoji}`;
             }
 
-            const clipName = card.getAttribute('data-clip') || 'Video';
-            sendNotification(
-                `Jio Space Reaction: ${emoji} on ${clipName}`,
-                `She reacted with ${emoji} to "${clipName}" at ${new Date().toLocaleString()}.`
-            );
+            markActivity();
         }
 
-        function sendNotification(subject, message) {
-            if (emailTestBypass) {
-                console.log(`Test mode active: Email suppressed.\nSubject: ${subject}\nMessage: ${message}`);
+        function buildSummaryText(exitReason) {
+            const reactionLines = Object.keys(sessionState.reactions).length > 0
+                ? Object.entries(sessionState.reactions).map(([clip, emoji]) => `  • ${clip}: ${emoji}`).join('\n')
+                : '  • None yet';
+
+            const watchedText = sessionState.watchedClips.length > 0
+                ? sessionState.watchedClips.join(', ')
+                : 'None yet';
+
+            const failedText = sessionState.failedAttempts.length > 0
+                ? sessionState.failedAttempts.join(', ')
+                : 'None';
+
+            return [
+                `Jio Space Consolidated Activity Report`,
+                `------------------------------------`,
+                `Logged In: ${sessionState.loggedIn ? `Yes (${sessionState.loginTime})` : 'No'}`,
+                `Failed Gate Attempts: ${failedText}`,
+                `Videos Started/Watched: ${watchedText}`,
+                `Reactions:\n${reactionLines}`,
+                `Reply Note: ${sessionState.replyNote ? `"${sessionState.replyNote}"` : 'None'}`,
+                `Trigger: ${exitReason}`,
+                `Timestamp: ${new Date().toLocaleString()}`
+            ].join('\n');
+        }
+
+        function flushSessionSummary(exitReason = 'Session update') {
+            if (!sessionState.hasNewActivity || sessionState.summarySent) {
                 return;
             }
 
-            const subjField = document.getElementById('notifySubject');
-            const msgField = document.getElementById('notifyMessage');
-            const form = document.getElementById('notifyForm');
+            sessionState.hasNewActivity = false;
+            sessionState.summarySent = true;
+            if (sessionState.idleTimer) {
+                clearTimeout(sessionState.idleTimer);
+                sessionState.idleTimer = null;
+            }
+
+            const report = buildSummaryText(exitReason);
+
+            if (emailTestBypass) {
+                console.log("Test mode active: Consolidated email suppressed.\n\n" + report);
+                return;
+            }
+
+            const subjField = document.getElementById('sessionSubject');
+            const msgField = document.getElementById('sessionMessage');
+            const form = document.getElementById('sessionNotifyForm');
+
             if (subjField && msgField && form) {
-                subjField.value = subject;
-                msgField.value = message;
-                fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(err => console.log(err));
+                subjField.value = sessionState.loggedIn
+                    ? 'Jio Space - Princess Session Summary'
+                    : 'Jio Space - Entry Gate Activity';
+                msgField.value = report;
+
+                // keepalive helps ensure the request completes even as the page unloads
+                fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    keepalive: true
+                }).catch(err => console.log(err));
             }
         }
 
@@ -703,10 +791,9 @@
 
             if (val === 'georgia') {
                 error.classList.add('hidden');
-                sendNotification(
-                    'Jio Space - Princess Logged In!',
-                    `She just logged into Jio Space using "georgia" at ${new Date().toLocaleString()}.`
-                );
+                sessionState.loggedIn = true;
+                sessionState.loginTime = new Date().toLocaleString();
+                markActivity();
 
                 const gate = document.getElementById('login-gate');
                 const hub = document.getElementById('main-hub');
@@ -722,10 +809,8 @@
                 error.classList.remove('hidden');
                 setTimeout(() => input.classList.remove('shake'), 500);
 
-                sendNotification(
-                    'Jio Space - Failed Login Attempt',
-                    `Failed entry attempt with input "${rawVal || '(empty)'}" at ${new Date().toLocaleString()}.`
-                );
+                sessionState.failedAttempts.push(rawVal || '(empty)');
+                markActivity();
             }
         }
 
