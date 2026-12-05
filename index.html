@@ -7,6 +7,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* Widen container slightly so 4 vertical videos sit comfortably in 1 row on desktop */
+        .container {
+            max-width: 960px;
+            width: 95%;
+        }
+
         /* Beautified Glassmorphism & Glow */
         .card {
             backdrop-filter: blur(14px);
@@ -126,15 +132,21 @@
             border: 1px solid rgba(74, 222, 128, 0.3);
         }
 
-        /* 2-Column Side-by-Side Video Grid (Row 1: 1 & 2 | Row 2: 3 & 4) */
+        /* All 4 Videos in 1 Single Row */
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
             margin-top: 16px;
         }
 
-        @media (max-width: 520px) {
+        @media (max-width: 820px) {
+            .video-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
             .video-grid {
                 grid-template-columns: 1fr;
             }
@@ -145,6 +157,9 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px;
             padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
@@ -154,11 +169,12 @@
         }
 
         .video-label {
-            font-size: 12.5px;
+            font-size: 12px;
             color: #f3e8ff;
             margin-bottom: 8px;
             font-weight: 500;
-            line-height: 1.4;
+            line-height: 1.35;
+            min-height: 32px;
         }
 
         .video-item video {
@@ -226,7 +242,7 @@
             <!-- TAB 1: WHAT'S NEW -->
             <div id="tab-new" class="tab-content active-content">
                 
-                <!-- SECTION 1: VACATION (4 DISTINCT VIDEOS IN 2x2 GRID) -->
+                <!-- SECTION 1: VACATION (4 VIDEOS IN 1 ROW) -->
                 <div class="section-card">
                     <div class="section-header" onclick="toggleSection('vacation-body', 'grid')">
                         <h3 class="section-title">✈️ Vacation</h3>
@@ -235,7 +251,7 @@
                     
                     <div id="vacation-body" class="video-grid">
                         <div class="video-item">
-                            <p class="video-label">1. Packing & Immigration Run 🧳</p>
+                            <p class="video-label">1. Jio's Takeoff Prep & Immigration 🧳</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation1.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -243,7 +259,7 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">2. Liftoff & Skyward Views 🛫</p>
+                            <p class="video-label">2. Up in the Clouds 🛫</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation2.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -251,7 +267,7 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">3. Looking Out From the Terminal 👀</p>
+                            <p class="video-label">3. Me Watching From the Terminal 👀</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation3.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -259,7 +275,7 @@
                         </div>
 
                         <div class="video-item">
-                            <p class="video-label">4. Missing You Every Mile 🤍</p>
+                            <p class="video-label">4. Me Missing You 😢</p>
                             <video controls playsinline preload="metadata">
                                 <source src="videos/vacation4.mp4" type="video/mp4">
                                 Your browser does not support video playback.
@@ -324,6 +340,20 @@
     </div>
 
     <script>
+        // Ensure only one video plays at a time
+        document.addEventListener('DOMContentLoaded', () => {
+            const allVideos = document.querySelectorAll('video');
+            allVideos.forEach(video => {
+                video.addEventListener('play', () => {
+                    allVideos.forEach(otherVideo => {
+                        if (otherVideo !== video && !otherVideo.paused) {
+                            otherVideo.pause();
+                        }
+                    });
+                });
+            });
+        });
+
         function verifyEntry() {
             const input = document.getElementById('gateInput');
             const error = document.getElementById('gateError');
