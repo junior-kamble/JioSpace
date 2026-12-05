@@ -97,8 +97,8 @@
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 16px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
             text-align: left;
         }
 
@@ -106,8 +106,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             cursor: pointer;
             user-select: none;
+        }
+
+        .section-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .section-title {
@@ -115,6 +122,16 @@
             font-weight: 600;
             color: #fff;
             margin: 0;
+        }
+
+        .dropdown-arrow {
+            font-size: 12px;
+            color: #cbd5e1;
+            transition: transform 0.25s ease;
+        }
+
+        .dropdown-arrow.open {
+            transform: rotate(180deg);
         }
 
         .section-badge {
@@ -276,82 +293,96 @@
             font-weight: 500;
         }
 
-        /* Reply Note Box Below the 4 Videos */
-        .reply-box {
+        /* Pencil Note Strip Below the 4 Videos */
+        .pencil-strip {
             margin-top: 16px;
-            padding: 14px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(244, 114, 182, 0.2);
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(129, 140, 248, 0.08));
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.05);
         }
 
-        .reply-label {
-            display: block;
+        .pencil-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
             font-size: 13px;
-            font-weight: 500;
-            color: #f3e8ff;
-            margin-bottom: 8px;
+            font-weight: 600;
+            color: #fde68a;
+            letter-spacing: 0.3px;
         }
 
-        .reply-row {
+        .pencil-controls {
             display: flex;
             gap: 10px;
             align-items: center;
+            width: 100%;
         }
 
-        @media (max-width: 560px) {
-            .reply-row {
+        @media (max-width: 580px) {
+            .pencil-controls {
                 flex-direction: column;
                 align-items: stretch;
             }
         }
 
-        .reply-input {
-            flex: 1;
+        .pencil-input {
+            flex: 1 1 auto;
+            min-width: 0;
+            width: auto !important;
             padding: 10px 14px;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: rgba(0, 0, 0, 0.4);
-            color: #fff;
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            background: rgba(18, 16, 28, 0.88);
+            color: #fef3c7;
             font-family: 'Poppins', sans-serif;
             font-size: 13.5px;
             outline: none;
-            transition: border-color 0.25s ease;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .reply-input:focus {
-            border-color: #f472b6;
+        .pencil-input::placeholder {
+            color: rgba(253, 230, 138, 0.45);
         }
 
-        .reply-send-btn {
-            padding: 10px 18px;
+        .pencil-input:focus {
+            border-color: #fbbf24;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
+        }
+
+        .pencil-save-btn {
+            flex: 0 0 auto;
+            width: auto !important;
+            padding: 10px 16px;
             border-radius: 10px;
-            border: none;
-            background: linear-gradient(135deg, #f472b6, #fb7185);
+            border: 1px solid rgba(165, 180, 252, 0.45);
+            background: linear-gradient(135deg, #6366f1, #f59e0b);
             color: #fff;
             font-family: 'Poppins', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
-            transition: transform 0.2s ease, opacity 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .reply-send-btn:hover {
+        .pencil-save-btn:hover {
             transform: translateY(-1px);
-            opacity: 0.95;
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
         }
 
-        .reply-feedback {
+        .pencil-feedback {
             font-size: 12px;
-            color: #4ade80;
+            color: #fde68a;
             margin-top: 8px;
             min-height: 16px;
         }
 
         /* Christmas Video Container */
         .christmas-video-box {
-            max-width: 280px;
+            max-width: 240px;
             margin: 14px auto 0;
         }
 
@@ -395,10 +426,13 @@
             <!-- TAB 1: WHAT'S NEW -->
             <div id="tab-new" class="tab-content active-content">
                 
-                <!-- SECTION 1: VACATION (4 SEQUENTIAL VIDEOS IN 1 ROW + REPLY BOX) -->
+                <!-- SECTION 1: VACATION (4 SEQUENTIAL VIDEOS IN 1 ROW + PENCIL NOTE) -->
                 <div class="section-card">
-                    <div class="section-header" onclick="toggleSection('vacation-body', 'grid')">
-                        <h3 class="section-title">✈️ Vacation</h3>
+                    <div class="section-header" onclick="toggleSection('vacation-body', 'grid', 'vacation-arrow')">
+                        <div class="section-title-group">
+                            <h3 class="section-title">✈️ Vacation</h3>
+                            <span id="vacation-arrow" class="dropdown-arrow open">▼</span>
+                        </div>
                         <span class="section-badge">4 Videos 🎬</span>
                     </div>
                     
@@ -492,32 +526,38 @@
                         </div>
                     </div>
 
-                    <!-- Reply Note Box Beneath the 4 Videos -->
-                    <div class="reply-box">
-                        <label for="vacationReplyInput" class="reply-label">✍️ Want to write something back about these clips, Princess?</label>
-                        <div class="reply-row">
+                    <!-- Pencil Note Box Beneath the 4 Videos -->
+                    <div class="pencil-strip">
+                        <div class="pencil-header">
+                            <span>✏️</span>
+                            <span>Pencil Note</span>
+                        </div>
+                        <div class="pencil-controls">
                             <input
                                 type="text"
                                 id="vacationReplyInput"
-                                class="reply-input"
-                                placeholder="Write a quick reply or note..."
+                                class="pencil-input"
+                                placeholder="Jot down a thought..."
                                 autocomplete="off"
                                 onkeydown="if(event.key==='Enter') saveVacationReply()"
                             >
-                            <button type="button" class="reply-send-btn" onclick="saveVacationReply()">Save Reply 💌</button>
+                            <button type="button" class="pencil-save-btn" onclick="saveVacationReply()">✏️ Jot Note</button>
                         </div>
-                        <div id="vacationReplyStatus" class="reply-feedback"></div>
+                        <div id="vacationReplyStatus" class="pencil-feedback"></div>
                     </div>
                 </div>
 
-                <!-- SECTION 2: CHRISTMAS LOADING (UNLOCKS DEC 19) -->
+                <!-- SECTION 2: CHRISTMAS LOADING (COLLAPSED DROPDOWN, UNLOCKS DEC 19) -->
                 <div class="section-card">
-                    <div class="section-header" onclick="toggleSection('christmas-body', 'block')">
-                        <h3 class="section-title">🎄 Christmas Loading...</h3>
+                    <div class="section-header" onclick="toggleSection('christmas-body', 'block', 'christmas-arrow')">
+                        <div class="section-title-group">
+                            <h3 class="section-title">🎄 Christmas Loading...</h3>
+                            <span id="christmas-arrow" class="dropdown-arrow">▼</span>
+                        </div>
                         <span class="section-badge christmas">Opens on your last day in Dubai ❄️</span>
                     </div>
                     
-                    <div id="christmas-body" style="display: block;">
+                    <div id="christmas-body" style="display: none;">
                         <div id="christmas-card" class="video-item locked christmas-video-box" data-clip="Christmas Surprise">
                             <p class="video-label" style="text-align: center; min-height: auto;">December 19 Surprise ✨</p>
                             <div class="video-wrapper">
@@ -601,7 +641,7 @@
             loginTime: null,
             failedAttempts: [],
             watchedClips: [],
-            reactions: {}, // { "1. Jio's Takeoff Prep & Immigration": "🤍" }
+            reactions: {},
             replyNote: "",
             hasNewActivity: false,
             summarySent: false,
@@ -671,10 +711,8 @@
 
         function markActivity() {
             sessionState.hasNewActivity = true;
-            sessionState.summarySent = false; // Allow a new bundle if she resumes after a prior flush
+            sessionState.summarySent = false;
 
-            // Reset 30-second inactivity timer so if she stops interacting and stays on the page,
-            // you still get 1 clean consolidated update
             if (sessionState.idleTimer) {
                 clearTimeout(sessionState.idleTimer);
             }
@@ -689,16 +727,16 @@
             const text = input.value.trim();
 
             if (!text) {
-                status.style.color = '#f87171';
-                status.innerText = 'Write a little something first, Your Highness!';
+                status.style.color = '#fca5a5';
+                status.innerText = 'Nothing jotted down yet ✏️';
                 return;
             }
 
             sessionState.replyNote = text;
             markActivity();
 
-            status.style.color = '#4ade80';
-            status.innerText = 'Saved to your note! Included in your update 🤍✨';
+            status.style.color = '#fde68a';
+            status.innerText = '✏️ Note jotted down!';
         }
 
         function reactVideo(btn, emoji) {
@@ -739,7 +777,7 @@
                 `Failed Gate Attempts: ${failedText}`,
                 `Videos Started/Watched: ${watchedText}`,
                 `Reactions:\n${reactionLines}`,
-                `Reply Note: ${sessionState.replyNote ? `"${sessionState.replyNote}"` : 'None'}`,
+                `Pencil Note: ${sessionState.replyNote ? `"${sessionState.replyNote}"` : 'None'}`,
                 `Trigger: ${exitReason}`,
                 `Timestamp: ${new Date().toLocaleString()}`
             ].join('\n');
@@ -774,7 +812,6 @@
                     : 'Jio Space - Entry Gate Activity';
                 msgField.value = report;
 
-                // keepalive helps ensure the request completes even as the page unloads
                 fetch(form.action, {
                     method: 'POST',
                     body: new FormData(form),
@@ -822,9 +859,15 @@
             document.getElementById('tab-' + tabName).classList.add('active-content');
         }
 
-        function toggleSection(bodyId, displayType) {
+        function toggleSection(bodyId, displayType, arrowId) {
             const el = document.getElementById(bodyId);
-            el.style.display = (el.style.display === 'none') ? displayType : 'none';
+            const arrow = arrowId ? document.getElementById(arrowId) : null;
+            const isHidden = el.style.display === 'none';
+
+            el.style.display = isHidden ? displayType : 'none';
+            if (arrow) {
+                arrow.classList.toggle('open', isHidden);
+            }
         }
     </script>
 </body>
