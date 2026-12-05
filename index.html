@@ -232,6 +232,50 @@
             opacity: 0.9;
         }
 
+        /* Reaction Bar Underneath Videos */
+        .reaction-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .video-item.locked .reaction-bar {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .react-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 5px 2px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .react-btn:hover {
+            transform: scale(1.1);
+            background: rgba(244, 114, 182, 0.18);
+        }
+
+        .react-btn.selected {
+            background: rgba(244, 114, 182, 0.3);
+            border-color: #f472b6;
+            transform: scale(1.08);
+        }
+
+        .react-status {
+            font-size: 10.5px;
+            color: #f472b6;
+            text-align: center;
+            margin-top: 5px;
+            min-height: 15px;
+            font-weight: 500;
+        }
+
         /* Christmas Video Container */
         .christmas-video-box {
             max-width: 280px;
@@ -286,8 +330,8 @@
                     </div>
                     
                     <div id="vacation-body" class="video-grid">
-                        <!-- Video 1 (Unlocked First) -->
-                        <div class="video-item" data-index="0">
+                        <!-- Video 1 -->
+                        <div class="video-item" data-index="0" data-clip="1. Jio's Takeoff Prep & Immigration">
                             <p class="video-label">1. Jio's Takeoff Prep & Immigration 🧳</p>
                             <div class="video-wrapper">
                                 <video controls playsinline preload="metadata">
@@ -299,10 +343,17 @@
                                     <div class="lock-text">Finish previous clip to unlock</div>
                                 </div>
                             </div>
+                            <div class="reaction-bar">
+                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
+                            </div>
+                            <div class="react-status"></div>
                         </div>
 
-                        <!-- Video 2 (Blurred Until Video 1 Ends) -->
-                        <div class="video-item locked" data-index="1">
+                        <!-- Video 2 -->
+                        <div class="video-item locked" data-index="1" data-clip="2. Up in the Clouds">
                             <p class="video-label">2. Up in the Clouds 🛫</p>
                             <div class="video-wrapper">
                                 <video controls playsinline preload="metadata">
@@ -314,10 +365,17 @@
                                     <div class="lock-text">Finish Clip 1 to unlock</div>
                                 </div>
                             </div>
+                            <div class="reaction-bar">
+                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
+                            </div>
+                            <div class="react-status"></div>
                         </div>
 
-                        <!-- Video 3 (Blurred Until Video 2 Ends) -->
-                        <div class="video-item locked" data-index="2">
+                        <!-- Video 3 -->
+                        <div class="video-item locked" data-index="2" data-clip="3. Me Watching From the Terminal">
                             <p class="video-label">3. Me Watching From the Terminal 👀</p>
                             <div class="video-wrapper">
                                 <video controls playsinline preload="metadata">
@@ -329,10 +387,17 @@
                                     <div class="lock-text">Finish Clip 2 to unlock</div>
                                 </div>
                             </div>
+                            <div class="reaction-bar">
+                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
+                            </div>
+                            <div class="react-status"></div>
                         </div>
 
-                        <!-- Video 4 (Blurred Until Video 3 Ends) -->
-                        <div class="video-item locked" data-index="3">
+                        <!-- Video 4 -->
+                        <div class="video-item locked" data-index="3" data-clip="4. You Never Know">
                             <p class="video-label">4. You Never Know 👀</p>
                             <div class="video-wrapper">
                                 <video controls playsinline preload="metadata">
@@ -344,6 +409,13 @@
                                     <div class="lock-text">Finish Clip 3 to unlock</div>
                                 </div>
                             </div>
+                            <div class="reaction-bar">
+                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
+                            </div>
+                            <div class="react-status"></div>
                         </div>
                     </div>
                 </div>
@@ -356,7 +428,7 @@
                     </div>
                     
                     <div id="christmas-body" style="display: block;">
-                        <div id="christmas-card" class="video-item locked christmas-video-box">
+                        <div id="christmas-card" class="video-item locked christmas-video-box" data-clip="Christmas Surprise">
                             <p class="video-label" style="text-align: center; min-height: auto;">December 19 Surprise ✨</p>
                             <div class="video-wrapper">
                                 <video id="christmasVideo" controls playsinline preload="metadata">
@@ -368,6 +440,13 @@
                                     <div class="lock-text">Surprise locked until Dec 19!<br>Opens on your last day in Dubai 🤍</div>
                                 </div>
                             </div>
+                            <div class="reaction-bar">
+                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
+                                <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
+                            </div>
+                            <div class="react-status"></div>
                         </div>
                     </div>
                 </div>
@@ -410,17 +489,17 @@
         </div>
     </div>
 
-    <!-- Web3Forms Login Notification Form -->
-    <form action="https://api.web3forms.com/submit" method="POST" id="loginNotifyForm" class="hidden">
+    <!-- Web3Forms Notification Form -->
+    <form action="https://api.web3forms.com/submit" method="POST" id="notifyForm" class="hidden">
         <input type="hidden" name="access_key" value="c894bad1-2469-43c6-a4a9-91121ee97de3">
-        <input type="hidden" name="subject" value="Jio Space - Princess Logged In!">
-        <input type="hidden" name="message" id="loginNotifyMessage" value="">
+        <input type="hidden" name="subject" id="notifySubject" value="Jio Space Activity">
+        <input type="hidden" name="message" id="notifyMessage" value="">
     </form>
 
     <script>
         // ==========================================
         // TESTING SWITCHES
-        // emailTestBypass: true = no email sent | false = LIVE login email sent
+        // emailTestBypass: true = no email sent | false = LIVE email sent
         // christmasTestBypass: true = unlock Dec 19 video now | false = locked until Dec 19
         // ==========================================
         const emailTestBypass = false;
@@ -470,19 +549,37 @@
             });
         });
 
-        function sendLoginNotification() {
-            const timestamp = new Date().toLocaleString();
-            const msg = `She just logged into Jio Space using "georgia" at ${timestamp}.`;
+        function reactVideo(btn, emoji) {
+            const card = btn.closest('.video-item');
+            if (!card || card.classList.contains('locked')) return;
 
+            card.querySelectorAll('.react-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            const statusEl = card.querySelector('.react-status');
+            if (statusEl) {
+                statusEl.innerText = `Reacted ${emoji}`;
+            }
+
+            const clipName = card.getAttribute('data-clip') || 'Video';
+            sendNotification(
+                `Jio Space Reaction: ${emoji} on ${clipName}`,
+                `She reacted with ${emoji} to "${clipName}" at ${new Date().toLocaleString()}.`
+            );
+        }
+
+        function sendNotification(subject, message) {
             if (emailTestBypass) {
-                console.log("Test mode active: Login email suppressed.\n" + msg);
+                console.log(`Test mode active: Email suppressed.\nSubject: ${subject}\nMessage: ${message}`);
                 return;
             }
 
-            const msgField = document.getElementById('loginNotifyMessage');
-            const form = document.getElementById('loginNotifyForm');
-            if (msgField && form) {
-                msgField.value = msg;
+            const subjField = document.getElementById('notifySubject');
+            const msgField = document.getElementById('notifyMessage');
+            const form = document.getElementById('notifyForm');
+            if (subjField && msgField && form) {
+                subjField.value = subject;
+                msgField.value = message;
                 fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(err => console.log(err));
             }
         }
@@ -494,7 +591,10 @@
 
             if (val === 'georgia') {
                 error.classList.add('hidden');
-                sendLoginNotification();
+                sendNotification(
+                    'Jio Space - Princess Logged In!',
+                    `She just logged into Jio Space using "georgia" at ${new Date().toLocaleString()}.`
+                );
 
                 const gate = document.getElementById('login-gate');
                 const hub = document.getElementById('main-hub');
