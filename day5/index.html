@@ -90,7 +90,7 @@
         </div>
 
         <!-- Time-Lock Gatekeeper Card -->
-        <div id="day5-timelock" class="card">
+        <div id="day5-timelock" class="card hidden">
             <div class="top-meta-row">
                 <span class="disclaimer-tag">⚠️ Time Locked</span>
                 <span class="insta-tag">Patience, Princess ⏳</span>
@@ -206,15 +206,18 @@
             const currentMonth = now.getMonth() + 1;
             const currentHour = now.getHours();
             
-            // Production check: Locks if before Friday Sept 18 at 10:00 AM
-            const testBypass = false; // Set to false for production locking
+            // Unlocked for archive access anytime
+            const testBypass = true; 
             const isBeforeUnlock = (currentMonth < 9 || currentDay < 18 || (currentDay === 18 && currentHour < 10));
 
             if (!testBypass && isBeforeUnlock) {
+                document.getElementById("day5-timelock").classList.remove("hidden");
                 document.getElementById("day5-timelock").classList.add("active");
+                document.getElementById("day5-step1").classList.add("hidden");
                 historyStack = ['day5-timelock'];
                 updateProgress(0);
             } else {
+                document.getElementById("day5-step1").classList.remove("hidden");
                 document.getElementById("day5-step1").classList.add("active");
                 historyStack = ['day5-step1'];
                 updateProgress(20);

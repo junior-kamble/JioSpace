@@ -89,7 +89,7 @@
         </div>
 
         <!-- Time-Lock Gatekeeper Card -->
-        <div id="day4-timelock" class="card">
+        <div id="day4-timelock" class="card hidden">
             <div class="top-meta-row">
                 <span class="disclaimer-tag">⚠️ Time Locked</span>
                 <span class="insta-tag">Patience, Your Highness ⏳</span>
@@ -205,16 +205,18 @@
             const currentMonth = now.getMonth() + 1;
             const currentHour = now.getHours();
             
-            // Production check: Only lock if it is BEFORE Thursday Sept 17 at 10:00 AM.
-            // Once Thursday starts, it remains fully open and accessible anytime!
-            const testBypass = false; 
+            // Unlocked for archive access anytime
+            const testBypass = true; 
             const isBeforeUnlock = (currentMonth < 9 || currentDay < 17 || (currentDay === 17 && currentHour < 10));
 
             if (!testBypass && isBeforeUnlock) {
+                document.getElementById("day4-timelock").classList.remove("hidden");
                 document.getElementById("day4-timelock").classList.add("active");
+                document.getElementById("day4-step1").classList.add("hidden");
                 historyStack = ['day4-timelock'];
                 updateProgress(0);
             } else {
+                document.getElementById("day4-step1").classList.remove("hidden");
                 document.getElementById("day4-step1").classList.add("active");
                 historyStack = ['day4-step1'];
                 updateProgress(20);
@@ -252,7 +254,7 @@
                 inputField.classList.add("shake");
                 errorMsg.innerText = "⚠️ Protocol Alert: Anything below 90% triggers a security lockdown! Royal decree demands a much higher, more accurate evaluation of your missing meter... 😉🤍";
                 errorMsg.classList.remove("hidden");
-                setTimeout(() => inputField.classList.add("shake"), 500);
+                setTimeout(() => inputField.classList.remove("shake"), 500);
             } else {
                 errorMsg.classList.add("hidden");
                 day4Choices.missingScore = score + "%";
