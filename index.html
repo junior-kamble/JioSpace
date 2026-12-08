@@ -480,17 +480,17 @@
             <!-- TAB 1: WHAT'S NEW -->
             <div id="tab-new" class="tab-content active-content">
                 
-                <!-- SECTION 1: VACATION (4 SEQUENTIAL VIDEOS IN 1 ROW + PENCIL NOTE) -->
+                <!-- SECTION 1: VACATION (COLLAPSED BY DEFAULT) -->
                 <div class="section-card">
                     <div class="section-header" onclick="toggleSection('vacation-body', 'grid', 'vacation-arrow')">
                         <div class="section-title-group">
                             <h3 class="section-title">✈️ Vacation</h3>
-                            <span id="vacation-arrow" class="dropdown-arrow open">▼</span>
+                            <span id="vacation-arrow" class="dropdown-arrow">▼</span>
                         </div>
-                        <span class="section-badge">4 Videos 🎬</span>
+                        <span class="section-badge">Trip Memories 🎬</span>
                     </div>
                     
-                    <div id="vacation-body" class="video-grid">
+                    <div id="vacation-body" class="video-grid" style="display: none;">
                         <!-- Video 1 -->
                         <div class="video-item" data-index="0" data-clip="1. Jio's Takeoff Prep & Immigration">
                             <p class="video-label">1. Jio's Takeoff Prep & Immigration 🧳</p>
@@ -505,7 +505,7 @@
                                 </div>
                             </div>
                             <div class="reaction-bar">
-                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '❤️')">❤️</button>
                                 <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
@@ -527,7 +527,7 @@
                                 </div>
                             </div>
                             <div class="reaction-bar">
-                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '❤️')">❤️</button>
                                 <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
@@ -549,7 +549,7 @@
                                 </div>
                             </div>
                             <div class="reaction-bar">
-                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '❤️')">❤️</button>
                                 <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
@@ -571,7 +571,7 @@
                                 </div>
                             </div>
                             <div class="reaction-bar">
-                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '❤️')">❤️</button>
                                 <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
@@ -601,17 +601,17 @@
                     </div>
                 </div>
 
-                <!-- SECTION 2: CHRISTMAS LOADING (COLLAPSED DROPDOWN, UNLOCKS DEC 19) -->
+                <!-- SECTION 2: CHRISTMAS LOADING (OPEN BY DEFAULT, UNLOCKS DEC 19) -->
                 <div class="section-card">
                     <div class="section-header" onclick="toggleSection('christmas-body', 'block', 'christmas-arrow')">
                         <div class="section-title-group">
                             <h3 class="section-title">🎄 Christmas Loading...</h3>
-                            <span id="christmas-arrow" class="dropdown-arrow">▼</span>
+                            <span id="christmas-arrow" class="dropdown-arrow open">▼</span>
                         </div>
                         <span class="section-badge christmas">Opens on your last day in Dubai ❄️</span>
                     </div>
                     
-                    <div id="christmas-body" style="display: none;">
+                    <div id="christmas-body" style="display: block;">
                         <div id="christmas-card" class="video-item locked christmas-video-box" data-clip="Christmas Surprise">
                             <p class="video-label" style="text-align: center; min-height: auto;">December 19 Surprise ✨</p>
                             <div class="video-wrapper">
@@ -621,11 +621,11 @@
                                 </video>
                                 <div class="lock-overlay">
                                     <div class="lock-icon">🎁🔒</div>
-                                    <div class="lock-text">Surprise locked until Dec 19!<br>Opens on your last day in Dubai 🤍</div>
+                                    <div class="lock-text">Surprise locked until Dec 19!<br>Opens on your last day in Dubai ❤️</div>
                                 </div>
                             </div>
                             <div class="reaction-bar">
-                                <button class="react-btn" onclick="reactVideo(this, '🤍')">🤍</button>
+                                <button class="react-btn" onclick="reactVideo(this, '❤️')">❤️</button>
                                 <button class="react-btn" onclick="reactVideo(this, '😂')">😂</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🥺')">🥺</button>
                                 <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
@@ -681,12 +681,12 @@
     </form>
 
     <script>
-        // ===========================================
+        // ==========================================
         // TESTING SWITCHES
         // emailTestBypass: true = no email sent | false = LIVE consolidated email sent
         // christmasTestBypass: true = unlock Dec 19 video now | false = locked until Dec 19
         // ==========================================
-        const emailTestBypass = false;
+        const emailTestBypass = true;
         const christmasTestBypass = false;
         const LAST_VISIT_STORAGE_KEY = 'jioSpaceLastVisitedTime';
 
