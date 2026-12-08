@@ -147,6 +147,11 @@
             text-shadow: 0 2px 10px rgba(255, 255, 255, 0.55);
         }
 
+        body.hub-backdrop .main-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
         @keyframes gentleFloat {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-4px); }
@@ -348,18 +353,18 @@
             }
         }
 
-        /* Compact 60%-Scale Hub Box */
+        /* Compact Hub Box to Fit Screen */
         #main-hub.card {
             width: 60vw;
-            max-width: 720px;
+            max-width: 680px;
             min-width: 300px;
             margin: 0 auto;
-            padding: 18px 20px;
-            background: rgba(11, 17, 29, 0.76);
+            padding: 14px 16px;
+            background: rgba(11, 17, 29, 0.78);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 22px;
+            border-radius: 20px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(244, 114, 182, 0.14);
             transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease, width 0.3s ease;
         }
@@ -367,7 +372,7 @@
         @media (max-width: 900px) {
             #main-hub.card {
                 width: 92vw;
-                max-width: 640px;
+                max-width: 600px;
             }
         }
 
@@ -398,15 +403,15 @@
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
-            padding: 7px 12px;
-            border-radius: 12px;
+            margin-bottom: 8px;
+            padding: 6px 10px;
+            border-radius: 10px;
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .last-visited-pill {
-            font-size: 12px;
+            font-size: 11.5px;
             color: #cbd5e1;
             margin: 0;
         }
@@ -418,11 +423,11 @@
 
         .back-login-btn {
             width: auto !important;
-            padding: 6px 12px !important;
+            padding: 5px 10px !important;
             margin: 0 !important;
-            font-size: 12px !important;
+            font-size: 11.5px !important;
             font-weight: 600;
-            border-radius: 9px;
+            border-radius: 8px;
             background: rgba(255, 255, 255, 0.07) !important;
             color: #f3e8ff !important;
             border: 1px solid rgba(244, 114, 182, 0.35) !important;
@@ -438,23 +443,23 @@
 
         .tab-bar {
             display: flex;
-            gap: 10px;
-            margin-bottom: 14px;
+            gap: 8px;
+            margin-bottom: 10px;
             background: rgba(255, 255, 255, 0.05);
-            padding: 5px;
-            border-radius: 14px;
+            padding: 4px;
+            border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .tab-btn {
             flex: 1;
-            padding: 8px 12px;
+            padding: 7px 10px;
             border: none;
-            border-radius: 10px;
+            border-radius: 9px;
             background: transparent;
             color: #9ca3af;
             font-family: 'Poppins', sans-serif;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.28s ease;
@@ -494,9 +499,9 @@
         .section-card {
             background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
             border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            padding: 13px 16px;
-            margin-bottom: 12px;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
             text-align: left;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -523,14 +528,14 @@
         }
 
         .section-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             color: #fff;
             margin: 0;
         }
 
         .dropdown-arrow {
-            font-size: 12px;
+            font-size: 11px;
             color: #cbd5e1;
             transition: transform 0.25s ease;
         }
@@ -540,8 +545,8 @@
         }
 
         .section-badge {
-            font-size: 11.5px;
-            padding: 4px 10px;
+            font-size: 11px;
+            padding: 3px 9px;
             border-radius: 20px;
             background: rgba(244, 114, 182, 0.15);
             color: #f472b6;
@@ -555,18 +560,18 @@
         }
 
         .collapsible-body {
-            margin-top: 10px;
+            margin-top: 8px;
             animation: fadeIn 0.28s ease;
         }
 
-        /* Night-Mood Stage Behind Compact Christmas Card */
+        /* Hub-Box Wallpaper Behind Mobile-Style Christmas Card */
         .christmas-stage {
-            border-radius: 14px;
-            padding: 12px;
+            border-radius: 12px;
+            padding: 10px;
             background:
-                radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.14), transparent 60%),
-                rgba(8, 15, 28, 0.58);
-            border: 1px solid rgba(125, 211, 252, 0.16);
+                linear-gradient(160deg, rgba(10, 14, 24, 0.45), rgba(16, 12, 26, 0.52)),
+                url('images/hub-box-bg.jpg') center center / cover no-repeat;
+            border: 1px solid rgba(255, 255, 255, 0.14);
         }
 
         .video-grid {
@@ -588,10 +593,10 @@
         }
 
         .video-item {
-            background: rgba(10, 14, 24, 0.86);
+            background: rgba(10, 14, 24, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 12px;
-            padding: 8px;
+            padding: 7px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -616,12 +621,11 @@
         }
 
         .video-label {
-            font-size: 11px;
+            font-size: 10.5px;
             color: #f3e8ff;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             font-weight: 500;
-            line-height: 1.25;
-            min-height: 24px;
+            line-height: 1.2;
         }
 
         .video-wrapper {
@@ -654,8 +658,8 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 8px;
-            background: rgba(10, 12, 22, 0.48);
+            padding: 6px;
+            background: rgba(10, 12, 22, 0.5);
             backdrop-filter: blur(4px);
             z-index: 2;
             user-select: none;
@@ -666,23 +670,23 @@
         }
 
         .lock-icon {
-            font-size: 16px;
-            margin-bottom: 3px;
+            font-size: 14px;
+            margin-bottom: 2px;
         }
 
         .lock-text {
-            font-size: 9.5px;
+            font-size: 9px;
             color: #f9fafb;
             font-weight: 500;
-            line-height: 1.25;
+            line-height: 1.2;
             opacity: 0.92;
         }
 
         .reaction-bar {
             display: flex;
             justify-content: space-between;
-            gap: 4px;
-            margin-top: 6px;
+            gap: 3px;
+            margin-top: 5px;
         }
 
         .video-item.locked .reaction-bar {
@@ -694,9 +698,9 @@
             flex: 1;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 7px;
-            padding: 4px 2px;
-            font-size: 11.5px;
+            border-radius: 6px;
+            padding: 3px 2px;
+            font-size: 11px;
             cursor: pointer;
             transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
         }
@@ -713,19 +717,19 @@
         }
 
         .react-status {
-            font-size: 9.5px;
+            font-size: 9px;
             color: #f472b6;
             text-align: center;
-            margin-top: 3px;
-            min-height: 13px;
+            margin-top: 2px;
+            min-height: 11px;
             font-weight: 500;
         }
 
         /* Trip Pencil Note Strip */
         .pencil-strip {
-            margin-top: 14px;
-            padding: 11px 13px;
-            border-radius: 13px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
             background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(129, 140, 248, 0.09));
             border: 1px solid rgba(251, 191, 36, 0.35);
         }
@@ -734,8 +738,8 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            margin-bottom: 8px;
-            font-size: 12.5px;
+            margin-bottom: 7px;
+            font-size: 12px;
             font-weight: 600;
             color: #fde68a;
         }
@@ -758,13 +762,13 @@
             flex: 1 1 auto;
             min-width: 0;
             width: auto !important;
-            padding: 9px 12px;
-            border-radius: 10px;
+            padding: 8px 11px;
+            border-radius: 9px;
             border: 1.5px solid rgba(251, 191, 36, 0.45);
             background: rgba(18, 16, 28, 0.88);
             color: #fef3c7;
             font-family: 'Poppins', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             outline: none;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -781,8 +785,8 @@
         .pencil-save-btn {
             flex: 0 0 auto;
             width: auto !important;
-            padding: 9px 15px;
-            border-radius: 10px;
+            padding: 8px 14px;
+            border-radius: 9px;
             border: 1px solid rgba(165, 180, 252, 0.45);
             background: linear-gradient(135deg, #6366f1, #f59e0b);
             color: #fff;
@@ -800,94 +804,94 @@
         }
 
         .pencil-feedback {
-            font-size: 11.5px;
+            font-size: 11px;
             color: #fde68a;
-            margin-top: 6px;
-            min-height: 15px;
+            margin-top: 5px;
+            min-height: 14px;
         }
 
-        /* Distinct Holiday Note Box Below Christmas Video */
-        .christmas-note-box {
-            margin-top: 12px;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.1));
-            border: 1px solid rgba(110, 231, 183, 0.32);
+        /* Distinct Feedback Box Below Christmas Video */
+        .christmas-feedback-box {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(9, 14, 24, 0.82);
+            border: 1px solid rgba(244, 114, 182, 0.32);
         }
 
-        .christmas-note-title {
+        .christmas-feedback-title {
             display: flex;
             align-items: center;
             gap: 6px;
-            margin-bottom: 7px;
-            font-size: 12px;
+            margin-bottom: 5px;
+            font-size: 11.5px;
             font-weight: 600;
-            color: #a7f3d0;
+            color: #f9a8d4;
         }
 
-        .christmas-note-row {
+        .christmas-feedback-row {
             display: flex;
             gap: 8px;
             align-items: center;
         }
 
         @media (max-width: 580px) {
-            .christmas-note-row {
+            .christmas-feedback-row {
                 flex-direction: column;
                 align-items: stretch;
             }
         }
 
-        .christmas-note-input {
+        .christmas-feedback-input {
             flex: 1 1 auto;
             min-width: 0;
             width: auto !important;
-            padding: 8px 11px;
-            border-radius: 9px;
-            border: 1px solid rgba(110, 231, 183, 0.38);
-            background: rgba(7, 15, 26, 0.85);
-            color: #ecfdf5;
-            font-family: 'Poppins', sans-serif;
-            font-size: 12.5px;
-            outline: none;
-        }
-
-        .christmas-note-input::placeholder {
-            color: rgba(167, 243, 208, 0.45);
-        }
-
-        .christmas-note-btn {
-            flex: 0 0 auto;
-            width: auto !important;
-            padding: 8px 14px;
-            border-radius: 9px;
-            border: 1px solid rgba(110, 231, 183, 0.45);
-            background: linear-gradient(135deg, #059669, #0284c7);
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(244, 114, 182, 0.35);
+            background: rgba(15, 18, 28, 0.9);
             color: #fff;
             font-family: 'Poppins', sans-serif;
             font-size: 12px;
+            outline: none;
+        }
+
+        .christmas-feedback-input::placeholder {
+            color: rgba(255, 255, 255, 0.42);
+        }
+
+        .christmas-feedback-btn {
+            flex: 0 0 auto;
+            width: auto !important;
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(244, 114, 182, 0.45);
+            background: linear-gradient(135deg, #ec4899, #f59e0b);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
         }
 
-        .christmas-note-status {
-            font-size: 11px;
-            color: #a7f3d0;
-            margin-top: 5px;
-            min-height: 14px;
+        .christmas-feedback-status {
+            font-size: 10.5px;
+            color: #f9a8d4;
+            margin-top: 4px;
+            min-height: 13px;
         }
 
-        /* Compact Christmas Video Card to Fit Comfortably in Screen */
+        /* Compact Christmas Video Card so Whole View Fits in Screen */
         .christmas-video-box {
-            max-width: 162px;
+            max-width: 136px;
             margin: 0 auto;
-            padding: 7px;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+            padding: 6px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
         }
 
         .christmas-video-box .video-wrapper {
-            max-height: 225px;
+            max-height: 175px;
         }
 
         .date-btn.history-item {
@@ -1013,24 +1017,24 @@
                                 <div class="react-status"></div>
                             </div>
 
-                            <!-- Separate Holiday Note Box Below Christmas Video -->
-                            <div class="christmas-note-box">
-                                <div class="christmas-note-title">
-                                    <span>❄️</span>
-                                    <span>Holiday Whisper</span>
+                            <!-- Separate Feedback Box Below Christmas Video -->
+                            <div class="christmas-feedback-box">
+                                <div class="christmas-feedback-title">
+                                    <span>💬</span>
+                                    <span>Feedback</span>
                                 </div>
-                                <div class="christmas-note-row">
+                                <div class="christmas-feedback-row">
                                     <input
                                         type="text"
-                                        id="christmasNoteInput"
-                                        class="christmas-note-input"
-                                        placeholder="Leave a little note for Christmas..."
+                                        id="christmasFeedbackInput"
+                                        class="christmas-feedback-input"
+                                        placeholder="Write a thought or feedback..."
                                         autocomplete="off"
-                                        onkeydown="if(event.key==='Enter') saveChristmasNote()"
+                                        onkeydown="if(event.key==='Enter') saveChristmasFeedback()"
                                     >
-                                    <button type="button" class="christmas-note-btn" onclick="saveChristmasNote()">❄️ Send Wish</button>
+                                    <button type="button" class="christmas-feedback-btn" onclick="saveChristmasFeedback()">💬 Feedback</button>
                                 </div>
-                                <div id="christmasNoteStatus" class="christmas-note-status"></div>
+                                <div id="christmasFeedbackStatus" class="christmas-feedback-status"></div>
                             </div>
                         </div>
                     </div>
@@ -1235,7 +1239,7 @@
             watchedClips: [],
             reactions: {},
             replyNote: "",
-            christmasNote: "",
+            christmasFeedback: "",
             hasNewActivity: false,
             summarySent: false,
             idleTimer: null
@@ -1504,22 +1508,22 @@
             }, 30000);
         }
 
-        function saveChristmasNote() {
-            const input = document.getElementById('christmasNoteInput');
-            const status = document.getElementById('christmasNoteStatus');
+        function saveChristmasFeedback() {
+            const input = document.getElementById('christmasFeedbackInput');
+            const status = document.getElementById('christmasFeedbackStatus');
             const text = input.value.trim();
 
             if (!text) {
                 status.style.color = '#fca5a5';
-                status.innerText = 'Write a little holiday wish first ❄️';
+                status.innerText = 'Write a little feedback first 💬';
                 return;
             }
 
-            sessionState.christmasNote = text;
+            sessionState.christmasFeedback = text;
             markActivity();
 
-            status.style.color = '#a7f3d0';
-            status.innerText = '❄️ Saved for Christmas!';
+            status.style.color = '#f9a8d4';
+            status.innerText = '💬 Feedback saved!';
         }
 
         function saveVacationReply() {
@@ -1584,7 +1588,7 @@
                 `Failed Gate Attempts: ${failedText}`,
                 `Videos Started/Watched: ${watchedText}`,
                 `Reactions:\n${reactionLines}`,
-                `Christmas Whisper: ${sessionState.christmasNote ? `"${sessionState.christmasNote}"` : 'None'}`,
+                `Christmas Feedback: ${sessionState.christmasFeedback ? `"${sessionState.christmasFeedback}"` : 'None'}`,
                 `Trip Pencil Note: ${sessionState.replyNote ? `"${sessionState.replyNote}"` : 'None'}`,
                 `5-Day Chapter Activity:${dayActivityText}`,
                 `Trigger: ${exitReason}`,
