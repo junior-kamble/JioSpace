@@ -51,6 +51,40 @@
             background: linear-gradient(125deg, #efe7b2 0%, #c8e3c7 48%, #52b7b8 100%) !important;
         }
 
+        /* Interactive Wallpaper Layer for Hub */
+        .interactive-wallpaper {
+            position: fixed;
+            inset: -24px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            background-size: cover;
+            background-position: center;
+            transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.04);
+            transition: opacity 0.45s ease, transform 0.25s ease-out;
+            filter: saturate(1.1) brightness(0.42) contrast(1.06);
+        }
+
+        body.hub-backdrop .interactive-wallpaper {
+            opacity: 1;
+        }
+
+        body.hub-backdrop.wall-christmas .interactive-wallpaper {
+            background-image: url('images/christmas-bg.jpg');
+        }
+
+        body.hub-backdrop.wall-memories .interactive-wallpaper {
+            background-image: url('images/trip-bg.jpg');
+        }
+
+        body.hub-backdrop {
+            background:
+                radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 25%), rgba(244, 114, 182, 0.22), transparent 44%),
+                radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.1), transparent 40%),
+                radial-gradient(circle at 18% 82%, rgba(99, 102, 241, 0.14), transparent 46%),
+                linear-gradient(160deg, #09080f 0%, #120d1d 55%, #08070d 100%) !important;
+        }
+
         .container {
             position: relative;
             z-index: 1;
@@ -63,7 +97,6 @@
             animation: gentleFloat 3.6s ease-in-out infinite;
         }
 
-        /* Deep Slate Title Color on Light Login Backdrop */
         body.gate-backdrop .main-title {
             color: #1e293b;
             text-shadow: 0 2px 10px rgba(255, 255, 255, 0.55);
@@ -177,6 +210,14 @@
             margin-bottom: 4px;
         }
 
+        .frosted-hint {
+            display: block;
+            margin-top: 5px;
+            font-size: 11px;
+            color: #64748b;
+            letter-spacing: 0.2px;
+        }
+
         .frosted-input {
             width: 100% !important;
             margin: 0 !important;
@@ -233,17 +274,6 @@
             font-weight: 500;
         }
 
-        .dev-mode-pill {
-            display: inline-block;
-            margin-top: 12px;
-            font-size: 11px;
-            color: #92400e;
-            background: rgba(251, 191, 36, 0.25);
-            border: 1px solid rgba(217, 119, 6, 0.35);
-            padding: 3px 10px;
-            border-radius: 999px;
-        }
-
         @media (max-width: 680px) {
             .frosted-login-stage {
                 flex-direction: column;
@@ -270,11 +300,11 @@
 
         /* Hub Card Styling */
         #main-hub.card {
-            background: rgba(18, 14, 26, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(244, 114, 182, 0.26);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 30px rgba(244, 114, 182, 0.12);
+            background: rgba(18, 14, 28, 0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(244, 114, 182, 0.28);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 32px rgba(244, 114, 182, 0.14);
             transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
         }
 
@@ -399,17 +429,18 @@
         }
 
         .section-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 18px;
             padding: 16px 18px;
             margin-bottom: 16px;
             text-align: left;
-            transition: border-color 0.25s ease;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .section-card:hover {
-            border-color: rgba(244, 114, 182, 0.25);
+            border-color: rgba(244, 114, 182, 0.32);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
 
         .section-header {
@@ -484,8 +515,8 @@
         }
 
         .video-item {
-            background: rgba(0, 0, 0, 0.38);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0, 0, 0, 0.42);
+            border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 12px;
             padding: 10px;
             display: flex;
@@ -496,7 +527,7 @@
 
         .video-item:not(.locked):hover {
             transform: translateY(-3px);
-            border-color: rgba(244, 114, 182, 0.35);
+            border-color: rgba(244, 114, 182, 0.4);
         }
 
         .video-item.unlocked-glow {
@@ -722,7 +753,10 @@
         }
     </style>
 </head>
-<body class="theme-day1 gate-backdrop">
+<body class="theme-day1 gate-backdrop wall-christmas">
+    <!-- Interactive Parallax Wallpaper Layer -->
+    <div id="interactiveWallpaper" class="interactive-wallpaper" aria-hidden="true"></div>
+
     <!-- Subtle Ambient Sparkles -->
     <div id="sparkleLayer" class="sparkle-layer" aria-hidden="true"></div>
 
@@ -756,6 +790,7 @@
                         autocomplete="off"
                         onkeydown="if(event.key==='Enter') document.getElementById('gatePassword').focus()"
                     >
+                    <span class="frosted-hint">your name</span>
                 </div>
 
                 <div class="frosted-field">
@@ -768,13 +803,11 @@
                         autocomplete="off"
                         onkeydown="if(event.key==='Enter') verifyEntry()"
                     >
+                    <span class="frosted-hint">you know already</span>
                 </div>
 
                 <p id="gateError" class="frosted-error hidden">Access denied! Check username or password... 😉</p>
                 <button type="button" class="frosted-login-btn" onclick="verifyEntry()">Login</button>
-                <div style="text-align: center;">
-                    <span id="devEmailBadge" class="dev-mode-pill hidden">🛠️ Dev Mode: Email Notifications Paused</span>
-                </div>
             </div>
         </div>
 
@@ -800,7 +833,7 @@
                             <h3 class="section-title">🎄 Christmas Surprise</h3>
                             <span id="christmas-arrow" class="dropdown-arrow open">▼</span>
                         </div>
-                        <span class="section-badge christmas">Opens on your last day in Dubai ❄️</span>
+                        <span id="christmasCountdownBadge" class="section-badge christmas">Opens on your last day in Dubai ❄️</span>
                     </div>
 
                     <div id="christmas-body" class="collapsible-body" style="display: block;">
@@ -1040,8 +1073,23 @@
             }
         }
 
-        function unlockHubImmediately() {
+        function setTabWallpaper(tabName) {
+            document.body.classList.remove('wall-christmas', 'wall-memories');
+            document.body.classList.add(tabName === 'memories' ? 'wall-memories' : 'wall-christmas');
+        }
+
+        function enableHubTheme() {
             document.body.classList.remove('gate-backdrop');
+            document.body.classList.add('hub-backdrop');
+        }
+
+        function enableGateTheme() {
+            document.body.classList.remove('hub-backdrop');
+            document.body.classList.add('gate-backdrop');
+        }
+
+        function unlockHubImmediately() {
+            enableHubTheme();
             const gate = document.getElementById('login-gate');
             const hub = document.getElementById('main-hub');
             if (gate) {
@@ -1051,6 +1099,39 @@
                 hub.classList.remove('hidden');
                 hub.classList.add('active');
             }
+        }
+
+        function initInteractiveWallpaper() {
+            const wall = document.getElementById('interactiveWallpaper');
+            document.addEventListener('pointermove', (e) => {
+                const normX = (e.clientX / window.innerWidth) - 0.5;
+                const normY = (e.clientY / window.innerHeight) - 0.5;
+                const xPct = Math.round((e.clientX / window.innerWidth) * 100);
+                const yPct = Math.round((e.clientY / window.innerHeight) * 100);
+
+                document.body.style.setProperty('--spot-x', `${xPct}%`);
+                document.body.style.setProperty('--spot-y', `${yPct}%`);
+
+                if (wall) {
+                    wall.style.setProperty('--px', `${(-normX * 18).toFixed(1)}px`);
+                    wall.style.setProperty('--py', `${(-normY * 18).toFixed(1)}px`);
+                }
+            }, { passive: true });
+        }
+
+        function updateChristmasBadge(isUnlocked) {
+            const badge = document.getElementById('christmasCountdownBadge');
+            if (!badge) return;
+            if (isUnlocked) {
+                badge.textContent = 'Unlocked & Ready ✨';
+                return;
+            }
+            const now = new Date();
+            const target = new Date(now.getFullYear(), 11, 19);
+            const diffDays = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / (1000 * 60 * 60 * 24));
+            badge.textContent = diffDays > 0
+                ? `${diffDays}d left • Dec 19 ❄️`
+                : 'Opens on your last day in Dubai ❄️';
         }
 
         function createSparkles() {
@@ -1096,11 +1177,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             createSparkles();
-
-            const devBadge = document.getElementById('devEmailBadge');
-            if (devBadge && emailTestBypass) {
-                devBadge.classList.remove('hidden');
-            }
+            initInteractiveWallpaper();
 
             let savedVisit = null;
             try {
@@ -1137,10 +1214,12 @@
             const now = new Date();
             const isDec19OrLater = (now.getMonth() + 1 === 12 && now.getDate() >= 19) || (now.getFullYear() > 2026);
             const christmasCard = document.getElementById('christmas-card');
+            const unlocked = christmasTestBypass || isDec19OrLater;
 
-            if (christmasTestBypass || isDec19OrLater) {
+            if (unlocked && christmasCard) {
                 christmasCard.classList.remove('locked');
             }
+            updateChristmasBadge(unlocked);
 
             const allVideos = Array.from(document.querySelectorAll('video'));
             allVideos.forEach(video => {
@@ -1217,7 +1296,7 @@
             hub.classList.remove('active');
             setTimeout(() => {
                 hub.classList.add('hidden');
-                document.body.classList.add('gate-backdrop');
+                enableGateTheme();
                 gate.classList.remove('hidden');
             }, 300);
         }
@@ -1373,7 +1452,7 @@
                 const hub = document.getElementById('main-hub');
 
                 gate.classList.add('hidden');
-                document.body.classList.remove('gate-backdrop');
+                enableHubTheme();
                 hub.classList.remove('hidden');
                 setTimeout(() => hub.classList.add('active'), 50);
             } else {
@@ -1396,6 +1475,7 @@
 
             clickedBtn.classList.add('active-tab');
             document.getElementById('tab-' + tabName).classList.add('active-content');
+            setTabWallpaper(tabName);
             markActivity();
         }
 
