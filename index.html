@@ -46,12 +46,53 @@
             }
         }
 
+        /* Subtle Low-Volume Snowfall for Christmas Tab */
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        body.hub-backdrop.wall-christmas .snow-layer {
+            opacity: 0.85;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+            animation: gentleSnow linear infinite;
+        }
+
+        @keyframes gentleSnow {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.75;
+            }
+            80% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateY(105vh) translateX(18px);
+                opacity: 0;
+            }
+        }
+
         /* Warm Yellow-to-Teal Backdrop for Login Gate */
         body.gate-backdrop {
             background: linear-gradient(125deg, #efe7b2 0%, #c8e3c7 48%, #52b7b8 100%) !important;
         }
 
-        /* Interactive Wallpaper Layer for Hub */
+        /* Full-Screen Interactive Wallpaper Layer for Hub */
         .interactive-wallpaper {
             position: fixed;
             inset: -28px;
@@ -59,7 +100,7 @@
             z-index: 0;
             opacity: 0;
             background-size: cover;
-            background-position: center;
+            background-position: center center;
             background-repeat: no-repeat;
             transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.05);
             transition: opacity 0.45s ease, transform 0.25s ease-out, background-image 0.45s ease;
@@ -69,29 +110,24 @@
             opacity: 1;
         }
 
-        /* Christmas Tab Wallpaper */
+        /* Christmas Full-Screen Night Wallpaper */
         body.hub-backdrop.wall-christmas .interactive-wallpaper {
             background-image:
-                radial-gradient(circle at 20% 22%, rgba(251, 191, 36, 0.22), transparent 38%),
-                radial-gradient(circle at 80% 26%, rgba(74, 222, 128, 0.2), transparent 40%),
-                radial-gradient(circle at 50% 85%, rgba(248, 113, 113, 0.16), transparent 45%),
+                linear-gradient(180deg, rgba(6, 14, 26, 0.52), rgba(9, 18, 34, 0.68)),
                 url('images/christmas-bg.jpg');
-            filter: saturate(1.15) brightness(0.58) contrast(1.05);
+            filter: saturate(1.12) brightness(0.78) contrast(1.06);
         }
 
-        /* Old Memories Tab Wallpaper */
+        /* Old Memories Full-Screen Wallpaper */
         body.hub-backdrop.wall-memories .interactive-wallpaper {
             background-image:
-                radial-gradient(circle at 25% 25%, rgba(251, 146, 60, 0.18), transparent 42%),
-                radial-gradient(circle at 78% 72%, rgba(168, 85, 247, 0.16), transparent 44%),
+                linear-gradient(180deg, rgba(10, 12, 20, 0.55), rgba(14, 12, 24, 0.7)),
                 url('images/trip-bg.jpg');
-            filter: saturate(1.1) brightness(0.48) contrast(1.05);
+            filter: saturate(1.1) brightness(0.68) contrast(1.05);
         }
 
         body.hub-backdrop {
-            background:
-                radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 25%), rgba(244, 114, 182, 0.2), transparent 44%),
-                linear-gradient(160deg, #070b12 0%, #0d1520 55%, #08070d 100%) !important;
+            background: #070b14 !important;
         }
 
         .container {
@@ -318,8 +354,8 @@
             max-width: 720px;
             min-width: 300px;
             margin: 0 auto;
-            padding: 20px 22px;
-            background: rgba(15, 20, 30, 0.84);
+            padding: 18px 20px;
+            background: rgba(11, 17, 29, 0.76);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.16);
@@ -362,7 +398,7 @@
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             padding: 7px 12px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.03);
@@ -403,7 +439,7 @@
         .tab-bar {
             display: flex;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             background: rgba(255, 255, 255, 0.05);
             padding: 5px;
             border-radius: 14px;
@@ -412,7 +448,7 @@
 
         .tab-btn {
             flex: 1;
-            padding: 9px 12px;
+            padding: 8px 12px;
             border: none;
             border-radius: 10px;
             background: transparent;
@@ -459,8 +495,8 @@
             background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 16px;
-            padding: 14px 16px;
-            margin-bottom: 14px;
+            padding: 13px 16px;
+            margin-bottom: 12px;
             text-align: left;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -519,20 +555,18 @@
         }
 
         .collapsible-body {
-            margin-top: 12px;
+            margin-top: 10px;
             animation: fadeIn 0.28s ease;
         }
 
-        /* Backdrop Frame Behind the Mobile-Style Christmas Card */
+        /* Night-Mood Stage Behind Compact Christmas Card */
         .christmas-stage {
-            position: relative;
-            border-radius: 16px;
-            padding: 18px 14px;
-            overflow: hidden;
+            border-radius: 14px;
+            padding: 12px;
             background:
-                linear-gradient(160deg, rgba(12, 16, 26, 0.55), rgba(18, 12, 28, 0.62)),
-                url('images/hub-box-bg.jpg') center center / cover no-repeat;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+                radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.14), transparent 60%),
+                rgba(8, 15, 28, 0.58);
+            border: 1px solid rgba(125, 211, 252, 0.16);
         }
 
         .video-grid {
@@ -554,8 +588,8 @@
         }
 
         .video-item {
-            background: rgba(12, 14, 22, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(10, 14, 24, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 12px;
             padding: 8px;
             display: flex;
@@ -582,12 +616,12 @@
         }
 
         .video-label {
-            font-size: 11.5px;
+            font-size: 11px;
             color: #f3e8ff;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             font-weight: 500;
-            line-height: 1.3;
-            min-height: 28px;
+            line-height: 1.25;
+            min-height: 24px;
         }
 
         .video-wrapper {
@@ -620,7 +654,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 10px;
+            padding: 8px;
             background: rgba(10, 12, 22, 0.48);
             backdrop-filter: blur(4px);
             z-index: 2;
@@ -632,15 +666,15 @@
         }
 
         .lock-icon {
-            font-size: 18px;
-            margin-bottom: 4px;
+            font-size: 16px;
+            margin-bottom: 3px;
         }
 
         .lock-text {
-            font-size: 10px;
+            font-size: 9.5px;
             color: #f9fafb;
             font-weight: 500;
-            line-height: 1.3;
+            line-height: 1.25;
             opacity: 0.92;
         }
 
@@ -662,7 +696,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 7px;
             padding: 4px 2px;
-            font-size: 12px;
+            font-size: 11.5px;
             cursor: pointer;
             transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
         }
@@ -679,14 +713,15 @@
         }
 
         .react-status {
-            font-size: 10px;
+            font-size: 9.5px;
             color: #f472b6;
             text-align: center;
-            margin-top: 4px;
-            min-height: 14px;
+            margin-top: 3px;
+            min-height: 13px;
             font-weight: 500;
         }
 
+        /* Trip Pencil Note Strip */
         .pencil-strip {
             margin-top: 14px;
             padding: 11px 13px;
@@ -771,11 +806,88 @@
             min-height: 15px;
         }
 
-        /* Compact Mobile-Style Christmas Video Card */
+        /* Distinct Holiday Note Box Below Christmas Video */
+        .christmas-note-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.1));
+            border: 1px solid rgba(110, 231, 183, 0.32);
+        }
+
+        .christmas-note-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #a7f3d0;
+        }
+
+        .christmas-note-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        @media (max-width: 580px) {
+            .christmas-note-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        .christmas-note-input {
+            flex: 1 1 auto;
+            min-width: 0;
+            width: auto !important;
+            padding: 8px 11px;
+            border-radius: 9px;
+            border: 1px solid rgba(110, 231, 183, 0.38);
+            background: rgba(7, 15, 26, 0.85);
+            color: #ecfdf5;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        .christmas-note-input::placeholder {
+            color: rgba(167, 243, 208, 0.45);
+        }
+
+        .christmas-note-btn {
+            flex: 0 0 auto;
+            width: auto !important;
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1px solid rgba(110, 231, 183, 0.45);
+            background: linear-gradient(135deg, #059669, #0284c7);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .christmas-note-status {
+            font-size: 11px;
+            color: #a7f3d0;
+            margin-top: 5px;
+            min-height: 14px;
+        }
+
+        /* Compact Christmas Video Card to Fit Comfortably in Screen */
         .christmas-video-box {
-            max-width: 195px;
+            max-width: 162px;
             margin: 0 auto;
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65);
+            padding: 7px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .christmas-video-box .video-wrapper {
+            max-height: 225px;
         }
 
         .date-btn.history-item {
@@ -793,8 +905,11 @@
     </style>
 </head>
 <body class="theme-day1 gate-backdrop wall-christmas">
-    <!-- Interactive Parallax Wallpaper Layer -->
+    <!-- Full-Screen Interactive Parallax Wallpaper Layer -->
     <div id="interactiveWallpaper" class="interactive-wallpaper" aria-hidden="true"></div>
+
+    <!-- Gentle Low-Volume Snow Layer for Christmas -->
+    <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
     <!-- Subtle Ambient Sparkles -->
     <div id="sparkleLayer" class="sparkle-layer" aria-hidden="true"></div>
@@ -878,7 +993,7 @@
                     <div id="christmas-body" class="collapsible-body" style="display: block;">
                         <div class="christmas-stage">
                             <div id="christmas-card" class="video-item locked christmas-video-box" data-clip="Christmas Surprise">
-                                <p class="video-label" style="text-align: center; min-height: auto;">December 19 Surprise ✨</p>
+                                <p class="video-label" style="text-align: center; min-height: auto;">Dec 19 Surprise ✨</p>
                                 <div class="video-wrapper">
                                     <video id="christmasVideo" controls playsinline preload="metadata">
                                         <source src="videos/christmas.mp4" type="video/mp4">
@@ -886,7 +1001,7 @@
                                     </video>
                                     <div class="lock-overlay">
                                         <div class="lock-icon">🎁🔒</div>
-                                        <div class="lock-text">Surprise locked until Dec 19!<br>Opens on your last day in Dubai ❤️</div>
+                                        <div class="lock-text">Locked till Dec 19!<br>Last day in Dubai ❤️</div>
                                     </div>
                                 </div>
                                 <div class="reaction-bar">
@@ -896,6 +1011,26 @@
                                     <button class="react-btn" onclick="reactVideo(this, '🔥')">🔥</button>
                                 </div>
                                 <div class="react-status"></div>
+                            </div>
+
+                            <!-- Separate Holiday Note Box Below Christmas Video -->
+                            <div class="christmas-note-box">
+                                <div class="christmas-note-title">
+                                    <span>❄️</span>
+                                    <span>Holiday Whisper</span>
+                                </div>
+                                <div class="christmas-note-row">
+                                    <input
+                                        type="text"
+                                        id="christmasNoteInput"
+                                        class="christmas-note-input"
+                                        placeholder="Leave a little note for Christmas..."
+                                        autocomplete="off"
+                                        onkeydown="if(event.key==='Enter') saveChristmasNote()"
+                                    >
+                                    <button type="button" class="christmas-note-btn" onclick="saveChristmasNote()">❄️ Send Wish</button>
+                                </div>
+                                <div id="christmasNoteStatus" class="christmas-note-status"></div>
                             </div>
                         </div>
                     </div>
@@ -1100,6 +1235,7 @@
             watchedClips: [],
             reactions: {},
             replyNote: "",
+            christmasNote: "",
             hasNewActivity: false,
             summarySent: false,
             idleTimer: null
@@ -1147,12 +1283,6 @@
             document.addEventListener('pointermove', (e) => {
                 const normX = (e.clientX / window.innerWidth) - 0.5;
                 const normY = (e.clientY / window.innerHeight) - 0.5;
-                const xPct = Math.round((e.clientX / window.innerWidth) * 100);
-                const yPct = Math.round((e.clientY / window.innerHeight) * 100);
-
-                document.body.style.setProperty('--spot-x', `${xPct}%`);
-                document.body.style.setProperty('--spot-y', `${yPct}%`);
-
                 if (wall) {
                     wall.style.setProperty('--px', `${(-normX * 18).toFixed(1)}px`);
                     wall.style.setProperty('--py', `${(-normY * 18).toFixed(1)}px`);
@@ -1175,15 +1305,33 @@
                 : 'Opens on your last day in Dubai ❄️';
         }
 
+        function createGentleSnow() {
+            const layer = document.getElementById('snowLayer');
+            if (!layer) return;
+
+            const flakes = 14;
+            for (let i = 0; i < flakes; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                const size = 3 + Math.random() * 3.5;
+                flake.style.width = `${size}px`;
+                flake.style.height = `${size}px`;
+                flake.style.left = `${Math.random() * 100}%`;
+                flake.style.animationDuration = `${9 + Math.random() * 9}s`;
+                flake.style.animationDelay = `${Math.random() * 8}s`;
+                layer.appendChild(flake);
+            }
+        }
+
         function createSparkles() {
             const layer = document.getElementById('sparkleLayer');
             if (!layer) return;
 
-            const count = 16;
+            const count = 12;
             for (let i = 0; i < count; i++) {
                 const dot = document.createElement('span');
                 dot.className = 'sparkle';
-                const size = 4 + Math.random() * 5;
+                const size = 4 + Math.random() * 4;
                 dot.style.width = `${size}px`;
                 dot.style.height = `${size}px`;
                 dot.style.left = `${Math.random() * 100}%`;
@@ -1217,6 +1365,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            createGentleSnow();
             createSparkles();
             initInteractiveWallpaper();
 
@@ -1355,6 +1504,24 @@
             }, 30000);
         }
 
+        function saveChristmasNote() {
+            const input = document.getElementById('christmasNoteInput');
+            const status = document.getElementById('christmasNoteStatus');
+            const text = input.value.trim();
+
+            if (!text) {
+                status.style.color = '#fca5a5';
+                status.innerText = 'Write a little holiday wish first ❄️';
+                return;
+            }
+
+            sessionState.christmasNote = text;
+            markActivity();
+
+            status.style.color = '#a7f3d0';
+            status.innerText = '❄️ Saved for Christmas!';
+        }
+
         function saveVacationReply() {
             const input = document.getElementById('vacationReplyInput');
             const status = document.getElementById('vacationReplyStatus');
@@ -1417,7 +1584,8 @@
                 `Failed Gate Attempts: ${failedText}`,
                 `Videos Started/Watched: ${watchedText}`,
                 `Reactions:\n${reactionLines}`,
-                `Pencil Note: ${sessionState.replyNote ? `"${sessionState.replyNote}"` : 'None'}`,
+                `Christmas Whisper: ${sessionState.christmasNote ? `"${sessionState.christmasNote}"` : 'None'}`,
+                `Trip Pencil Note: ${sessionState.replyNote ? `"${sessionState.replyNote}"` : 'None'}`,
                 `5-Day Chapter Activity:${dayActivityText}`,
                 `Trigger: ${exitReason}`,
                 `Report Sent At: ${new Date().toLocaleString()}`
