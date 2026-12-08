@@ -80,7 +80,7 @@
 </head>
 <body class="theme-day5">
     <div class="container">
-        <button onclick="globalBack()" class="back-btn" style="float: none; display: inline-block; margin-bottom: 15px;">← Back to Hub</button>
+        <button onclick="globalBack()" class="back-btn" style="float: none; display: inline-block; margin-bottom: 15px;">← Back</button>
         
         <h1 id="mainTitle" class="main-title">Friday, Sept 18 🪷</h1>
         
@@ -191,6 +191,7 @@
     </form>
 
     <script>
+        const DAY_ACTIVITY_STORAGE_KEY = 'jioSpaceDayActivity';
         let historyStack = [];
         let day5Choices = {
             day: "Friday",
@@ -200,14 +201,23 @@
             customThought: ""
         };
 
+        function logDayActivity(entryText) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(DAY_ACTIVITY_STORAGE_KEY) || '[]');
+                existing.push(`Friday: ${entryText} (${new Date().toLocaleTimeString()})`);
+                localStorage.setItem(DAY_ACTIVITY_STORAGE_KEY, JSON.stringify(existing));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
         window.onload = () => {
             const now = new Date();
             const currentDay = now.getDate(); 
             const currentMonth = now.getMonth() + 1;
             const currentHour = now.getHours();
             
-            // Unlocked for archive access anytime
-            const testBypass = true; 
+            const testBypass = true; // Unlocked for archive access anytime
             const isBeforeUnlock = (currentMonth < 9 || currentDay < 18 || (currentDay === 18 && currentHour < 10));
 
             if (!testBypass && isBeforeUnlock) {
@@ -292,15 +302,17 @@
         }
 
         function sendDay5EmailBundle() {
-            const summaryString = `Entry: ${day5Choices.entryPassed}\nQ1: ${day5Choices.q1}\nQ2: ${day5Choices.q2}\nFinal Thought: ${day5Choices.customThought}`;
+            const summaryString = `Entry: ${day5Choices.entryPassed} | ${day5Choices.q1} | ${day5Choices.q2} | Final Thought: "${day5Choices.customThought}"`;
+            logDayActivity(summaryString);
+
             const field = document.getElementById("combinedResponses");
             if (field) {
                 field.value = summaryString;
 
-                const emailTestBypass = false; 
+                const emailTestBypass = true; // Set to false when ready for live emails
                 if (emailTestBypass) {
-                    console.log("Test mode active: Email suppressed.\n" + summaryString);
-                    return; 
+                    console.log("Dev mode active: Email suppressed (saved for index.html bundle).\n" + summaryString);
+                    return;
                 }
 
                 const form = document.getElementById('trackingForm');

@@ -39,7 +39,7 @@
         <h1 id="mainTitle" class="main-title">Tuesday, Sept 15 🌙</h1>
         
         <!-- Time-Lock Gatekeeper Card -->
-        <div id="tue-timelock" class="card">
+        <div id="tue-timelock" class="card hidden">
             <div class="top-meta-row">
                 <span class="disclaimer-tag">⚠️ Time Locked</span>
                 <span class="insta-tag">Patience, Your Highness ⏳</span>
@@ -133,6 +133,7 @@
     </form>
 
     <script>
+        const DAY_ACTIVITY_STORAGE_KEY = 'jioSpaceDayActivity';
         let historyStack = [];
         let userChoices = {
             day: "Tuesday",
@@ -141,16 +142,29 @@
             finalReaction: ""
         };
 
+        function logDayActivity(entryText) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(DAY_ACTIVITY_STORAGE_KEY) || '[]');
+                existing.push(`Tuesday: ${entryText} (${new Date().toLocaleTimeString()})`);
+                localStorage.setItem(DAY_ACTIVITY_STORAGE_KEY, JSON.stringify(existing));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
         window.onload = () => {
             const now = new Date();
             const currentHour = now.getHours(); 
             const unlockHour = 11; 
-            const testBypass = true; // Enabled for testing today
+            const testBypass = true; // Unlocked for archive access anytime
 
             if (!testBypass && currentHour < unlockHour) {
+                document.getElementById("tue-timelock").classList.remove("hidden");
                 document.getElementById("tue-timelock").classList.add("active");
+                document.getElementById("tue-step1").classList.add("hidden");
                 historyStack = ['tue-timelock'];
             } else {
+                document.getElementById("tue-step1").classList.remove("hidden");
                 document.getElementById("tue-step1").classList.add("active");
                 historyStack = ['tue-step1'];
             }
@@ -201,19 +215,25 @@
 
         function finishJourney(finalActionText) {
             userChoices.finalReaction = finalActionText;
-            
-            // SEND ALL RESPONSES IN 1 SINGLE EMAIL HERE
             sendFinalEmailBundle();
-
             navigateTo("tue-step4");
             startFallingFlowers();
         }
 
         function sendFinalEmailBundle() {
-            const summaryString = `Promise Status: ${userChoices.promiseAccepted}\nPath Choice: ${userChoices.pathChoice}\nFinal Reaction: ${userChoices.finalReaction}`;
+            const summaryString = `Promise Status: ${userChoices.promiseAccepted} | Path Choice: ${userChoices.pathChoice} | Final Reaction: ${userChoices.finalReaction}`;
+            logDayActivity(summaryString);
+
             const field = document.getElementById("combinedResponses");
             if (field) {
                 field.value = summaryString;
+
+                const emailTestBypass = true; // Set to false when ready for live emails
+                if (emailTestBypass) {
+                    console.log("Dev mode active: Email suppressed (saved for index.html bundle).\n" + summaryString);
+                    return;
+                }
+
                 const form = document.getElementById('trackingForm');
                 if (form) {
                     fetch(form.action, { method: 'POST', body: new FormData(form) }).catch(err => console.log(err));

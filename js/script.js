@@ -1,4 +1,6 @@
 const unlockHour = 17; // 5:00 PM
+const emailTestBypass = true; // Set to false when ready for live emails
+const DAY_ACTIVITY_STORAGE_KEY = 'jioSpaceDayActivity';
 
 const phaseConfig = {
     "phase1": { title: "A Little Something For Youuuuu🌼", theme: "theme-day1" },
@@ -8,6 +10,16 @@ const phaseConfig = {
     "phase5": { title: "For Your Playlist 🎵", theme: "theme-day1" },
     "phase6": { title: "See You Soon... ☕", theme: "theme-day1" }
 };
+
+function logDayActivity(entryText) {
+    try {
+        const existing = JSON.parse(localStorage.getItem(DAY_ACTIVITY_STORAGE_KEY) || '[]');
+        existing.push(`Monday: ${entryText} (${new Date().toLocaleTimeString()})`);
+        localStorage.setItem(DAY_ACTIVITY_STORAGE_KEY, JSON.stringify(existing));
+    } catch (e) {
+        // Ignore storage errors
+    }
+}
 
 window.onload = () => {
     const firstCard = document.getElementById("phase1") || document.getElementById("day2-step1");
@@ -20,10 +32,14 @@ function checkPhoneAnswer() {
     const answer = inputField.value.trim();
     
     if (answer === "73") {
-        const form = document.getElementById('notificationForm');
-        if (form) {
-            const formData = new FormData(form);
-            fetch(form.action, { method: 'POST', body: formData }).catch(err => console.log(err));
+        logDayActivity("Cracked phone code (73)");
+
+        if (!emailTestBypass) {
+            const form = document.getElementById('notificationForm');
+            if (form) {
+                const formData = new FormData(form);
+                fetch(form.action, { method: 'POST', body: formData }).catch(err => console.log(err));
+            }
         }
         fadeTransition("phase1", "phase2");
     } else {
@@ -43,6 +59,7 @@ function goBack(currentId, targetId) {
 }
 
 function guessWho() {
+    logDayActivity("Opened riddle sequence");
     fadeTransition("phase2", "phase3");
 }
 
@@ -64,6 +81,7 @@ function clickHindi() {
 }
 
 function clickEnglish() {
+    logDayActivity("Picked English music");
     fadeTransition("phase3", "phase4");
 }
 
@@ -73,6 +91,7 @@ function checkFinalAnswer() {
     const answer = inputField.value.toLowerCase().trim();
     
     if (answer === "me" || answer === "you") {
+        logDayActivity(`Answered final riddle: "${answer}"`);
         fadeTransition("phase4", "phase5", true); 
     } else {
         inputField.classList.add("shake");
@@ -86,11 +105,11 @@ function fadeTransition(hideId, showId, checkVaultTime = false) {
     const showElement = document.getElementById(showId);
     const mainTitleElement = document.getElementById("mainTitle");
     
-    if(mainTitleElement) mainTitleElement.style.opacity = '0';
+    if (mainTitleElement) mainTitleElement.style.opacity = '0';
     hideElement.classList.remove("active");
     
     setTimeout(() => {
-        if(mainTitleElement) {
+        if (mainTitleElement && phaseConfig[showId]) {
             mainTitleElement.innerText = phaseConfig[showId].title;
             document.body.className = phaseConfig[showId].theme;
         }
@@ -98,7 +117,7 @@ function fadeTransition(hideId, showId, checkVaultTime = false) {
         showElement.classList.remove("hidden");
         
         setTimeout(() => {
-            if(mainTitleElement) mainTitleElement.style.opacity = '1';
+            if (mainTitleElement) mainTitleElement.style.opacity = '1';
             showElement.classList.add("active");
         }, 50);
         
@@ -116,18 +135,19 @@ function checkTime() {
         }, 3000); 
     }
 }
+
 function checkCountry() {
-            const inputField = document.getElementById("countryInput");
-            const errorMsg = document.getElementById("countryError");
-            const answer = inputField.value.toLowerCase().trim();
-            
-            if (answer === "georgia") {
-                errorMsg.classList.add("hidden");
-                navigateTo("tue-promise-step");
-            } else {
-                inputField.classList.add("shake");
-                errorMsg.innerText = "Not quite, Madam! Think of the Caucasus mountains... 😉";
-                errorMsg.classList.remove("hidden");
-                setTimeout(() => inputField.classList.remove("shake"), 500);
-            }
-        }
+    const inputField = document.getElementById("countryInput");
+    const errorMsg = document.getElementById("countryError");
+    const answer = inputField.value.toLowerCase().trim();
+    
+    if (answer === "georgia") {
+        errorMsg.classList.add("hidden");
+        navigateTo("tue-promise-step");
+    } else {
+        inputField.classList.add("shake");
+        errorMsg.innerText = "Not quite, Madam! Think of the Caucasus mountains... 😉";
+        errorMsg.classList.remove("hidden");
+        setTimeout(() => inputField.classList.remove("shake"), 500);
+    }
+}

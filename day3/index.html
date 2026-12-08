@@ -80,7 +80,7 @@
         </div>
 
         <!-- Time-Lock Gatekeeper Card -->
-        <div id="wed-timelock" class="card">
+        <div id="wed-timelock" class="card hidden">
             <div class="top-meta-row">
                 <span class="disclaimer-tag">⚠️ Time Locked</span>
                 <span class="insta-tag">Patience, Your Highness ⏳</span>
@@ -158,6 +158,7 @@
     </form>
 
     <script>
+        const DAY_ACTIVITY_STORAGE_KEY = 'jioSpaceDayActivity';
         let historyStack = [];
         let wedChoices = {
             day: "Wednesday",
@@ -166,27 +167,33 @@
             q2: ""
         };
 
+        function logDayActivity(entryText) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(DAY_ACTIVITY_STORAGE_KEY) || '[]');
+                existing.push(`Wednesday: ${entryText} (${new Date().toLocaleTimeString()})`);
+                localStorage.setItem(DAY_ACTIVITY_STORAGE_KEY, JSON.stringify(existing));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
         window.onload = () => {
             const now = new Date();
             const currentDay = now.getDate(); 
             const currentMonth = now.getMonth() + 1;
-            const currentHour = now.getHours(); // Captures current hour (0-23)
+            const currentHour = now.getHours(); 
             
-            // ==========================================
-            // TIME LOCK OVERRIDE SWITCH
-            // Set to `true` = Instantly unlocks for testing right now
-            // Set to `false` = Locks until Sept 16 at 10:00 AM
-            // ==========================================
-            const testBypass = false; 
-
-            // Checks if it's before Sept 16, OR if it's Sept 16 but before 10:00 AM
+            const testBypass = true; // Unlocked for archive access anytime
             const isLocked = !testBypass && (currentMonth < 9 || currentDay < 16 || (currentDay === 16 && currentHour < 10));
 
             if (isLocked) {
+                document.getElementById("wed-timelock").classList.remove("hidden");
                 document.getElementById("wed-timelock").classList.add("active");
+                document.getElementById("wed-step1").classList.add("hidden");
                 historyStack = ['wed-timelock'];
                 updateProgress(0);
             } else {
+                document.getElementById("wed-step1").classList.remove("hidden");
                 document.getElementById("wed-step1").classList.add("active");
                 historyStack = ['wed-step1'];
                 updateProgress(25);
@@ -222,8 +229,6 @@
 
         function wedFinish(option) {
             wedChoices.q2 = option === 1 ? "Q2: Every single second" : "Q2: I plead the fifth, but... yes";
-            
-            // SEND ALL RESPONSES IN 1 SINGLE BUNDLE EMAIL
             sendWedEmailBundle();
 
             const msg = document.getElementById("wedMsg2");
@@ -242,21 +247,17 @@
         }
 
         function sendWedEmailBundle() {
-            const summaryString = `Entry: ${wedChoices.entryPassed}\nQuestion 1: ${wedChoices.q1}\nQuestion 2: ${wedChoices.q2}`;
+            const summaryString = `Entry: ${wedChoices.entryPassed} | Question 1: ${wedChoices.q1} | Question 2: ${wedChoices.q2}`;
+            logDayActivity(summaryString);
+
             const field = document.getElementById("combinedResponses");
             if (field) {
                 field.value = summaryString;
 
-                // ==========================================
-                // EMAIL TESTING OVERRIDE SWITCH
-                // Set to `true` = NO emails sent (saves quota while testing!)
-                // Set to `false` = LIVE mode (sends real email to your inbox)
-                // ==========================================
-                const emailTestBypass = false; 
-
+                const emailTestBypass = true; // Set to false when ready for live emails
                 if (emailTestBypass) {
-                    console.log("Test mode active: Email suppressed to save quota. Summary would have been:\n" + summaryString);
-                    return; 
+                    console.log("Dev mode active: Email suppressed (saved for index.html bundle).\n" + summaryString);
+                    return;
                 }
 
                 const form = document.getElementById('trackingForm');

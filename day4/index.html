@@ -190,6 +190,7 @@
     </form>
 
     <script>
+        const DAY_ACTIVITY_STORAGE_KEY = 'jioSpaceDayActivity';
         let historyStack = [];
         let day4Choices = {
             day: "Thursday",
@@ -199,14 +200,23 @@
             q2: ""
         };
 
+        function logDayActivity(entryText) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(DAY_ACTIVITY_STORAGE_KEY) || '[]');
+                existing.push(`Thursday: ${entryText} (${new Date().toLocaleTimeString()})`);
+                localStorage.setItem(DAY_ACTIVITY_STORAGE_KEY, JSON.stringify(existing));
+            } catch (e) {
+                // Ignore storage errors
+            }
+        }
+
         window.onload = () => {
             const now = new Date();
             const currentDay = now.getDate(); 
             const currentMonth = now.getMonth() + 1;
             const currentHour = now.getHours();
             
-            // Unlocked for archive access anytime
-            const testBypass = true; 
+            const testBypass = true; // Unlocked for archive access anytime
             const isBeforeUnlock = (currentMonth < 9 || currentDay < 17 || (currentDay === 17 && currentHour < 10));
 
             if (!testBypass && isBeforeUnlock) {
@@ -275,7 +285,6 @@
 
         function day4Finish(option) {
             day4Choices.q2 = option === 1 ? "Q2: Always my favorite co-pilot" : "Q2: Wouldn't explore without checking in";
-            
             sendDay4EmailBundle();
 
             const msg = document.getElementById("day4Msg2");
@@ -294,15 +303,17 @@
         }
 
         function sendDay4EmailBundle() {
-            const summaryString = `Entry: ${day4Choices.entryPassed}\nMissing Score: ${day4Choices.missingScore}\nQ1: ${day4Choices.q1}\nQ2: ${day4Choices.q2}`;
+            const summaryString = `Entry: ${day4Choices.entryPassed} | Missing Score: ${day4Choices.missingScore} | ${day4Choices.q1} | ${day4Choices.q2}`;
+            logDayActivity(summaryString);
+
             const field = document.getElementById("combinedResponses");
             if (field) {
                 field.value = summaryString;
 
-                const emailTestBypass = false; 
+                const emailTestBypass = true; // Set to false when ready for live emails
                 if (emailTestBypass) {
-                    console.log("Test mode active: Email suppressed.\n" + summaryString);
-                    return; 
+                    console.log("Dev mode active: Email suppressed (saved for index.html bundle).\n" + summaryString);
+                    return;
                 }
 
                 const form = document.getElementById('trackingForm');
